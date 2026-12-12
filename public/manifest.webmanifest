@@ -1,0 +1,16 @@
+{
+  "name": "JST Readers",
+  "short_name": "JST Readers",
+  "description": "Baca Manhwa, Manhua, Manga Berbahasa Indonesia",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0B0F",
+  "theme_color": "#0B0B0F",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

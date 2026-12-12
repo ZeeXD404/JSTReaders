@@ -1,0 +1,6 @@
+{
+  "name": "JST Readers",
+  "description": "Aplikasi baca Manhwa, Manhua, dan Manga berbahasa Indonesia dengan agregator multi-sumber dan sinkronisasi pustaka Firestore.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

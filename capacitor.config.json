@@ -1,0 +1,8 @@
+{
+  "appId": "com.jstreaders.app",
+  "appName": "JST Readers",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}

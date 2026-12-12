@@ -1,0 +1,345 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile for JST Readers.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "displayName", "createdAt", "updatedAt"]
+    },
+    "LibraryEntry": {
+      "title": "LibraryEntry",
+      "description": "Bookmarked comic entry in a user's Komikku-style library.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "comicId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "coverUrl": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "provider": {
+          "type": "string",
+          "enum": ["komiku", "mangadex", "shinigami", "aquareader", "custom"]
+        },
+        "type": {
+          "type": "string",
+          "enum": ["manga", "manhwa", "manhua", "unknown"]
+        },
+        "category": {
+          "type": "string",
+          "enum": ["reading", "plan", "completed", "favorites", "hidden"]
+        },
+        "latestChapter": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "addedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "comicId", "title", "provider", "type", "category", "addedAt", "updatedAt"]
+    },
+    "ReadingHistory": {
+      "title": "ReadingHistory",
+      "description": "Per-comic reading progress and recent read chapters.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "comicId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "coverUrl": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "provider": {
+          "type": "string",
+          "enum": ["komiku", "mangadex", "shinigami", "aquareader", "custom"]
+        },
+        "type": {
+          "type": "string",
+          "enum": ["manga", "manhwa", "manhua", "unknown"]
+        },
+        "lastChapterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "lastChapterNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "lastChapterTitle": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lastPageIndex": {
+          "type": "number"
+        },
+        "totalPages": {
+          "type": "number"
+        },
+        "scrollRatio": {
+          "type": "number"
+        },
+        "recentChapterIds": {
+          "type": "array"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "comicId", "title", "provider", "type", "lastChapterId", "lastChapterNumber", "lastPageIndex", "updatedAt"]
+    },
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "User reader and UI theme preferences.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["dark", "light"]
+        },
+        "readerMode": {
+          "type": "string",
+          "enum": ["auto", "vertical", "single", "double"]
+        },
+        "readingDirection": {
+          "type": "string",
+          "enum": ["rtl", "ltr"]
+        },
+        "imageQuality": {
+          "type": "string",
+          "enum": ["original", "saver"]
+        },
+        "readerWidth": {
+          "type": "string",
+          "enum": ["fit", "800", "1000"]
+        },
+        "showHiddenCategory": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "theme", "readerMode", "readingDirection", "imageQuality", "readerWidth", "showHiddenCategory", "updatedAt"]
+    },
+    "AppSourceConfig": {
+      "title": "AppSourceConfig",
+      "description": "Owner-controlled global API source selection for the entire application.",
+      "type": "object",
+      "properties": {
+        "activeProvider": {
+          "type": "string",
+          "enum": ["auto", "komiku", "mangadex", "shinigami", "aquareader", "custom"]
+        },
+        "customApiUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["activeProvider", "customApiUrl", "updatedBy", "updatedAt"]
+    },
+    "ChapterComment": {
+      "title": "ChapterComment",
+      "description": "Public reader comment on a comic chapter.",
+      "type": "object",
+      "properties": {
+        "comicId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "chapterKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["comicId", "chapterKey", "authorId", "authorName", "content", "createdAt"]
+    },
+    "VisitorLog": {
+      "title": "VisitorLog",
+      "description": "Owner-only audit log of user logins, emails, timestamps, and client IPs.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "ip": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "userAgent": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "visitedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "email", "ip", "userAgent", "visitedAt"]
+    },
+    "BanEntry": {
+      "title": "BanEntry",
+      "description": "Owner-managed email or IP ban entry.",
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "bannedBy": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["target", "reason", "bannedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile document keyed by Firebase Auth UID."
+    },
+    "/users/{userId}/library/{comicDocId}": {
+      "schema": { "$ref": "#/entities/LibraryEntry" },
+      "description": "User's bookmarked comics categorized by reading state."
+    },
+    "/users/{userId}/history/{comicDocId}": {
+      "schema": { "$ref": "#/entities/ReadingHistory" },
+      "description": "User's reading history and last chapter/page progress per comic."
+    },
+    "/users/{userId}/settings/{settingDocId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "User's reader and theme settings."
+    },
+    "/appConfig/{configId}": {
+      "schema": { "$ref": "#/entities/AppSourceConfig" },
+      "description": "Global API source settings controllable strictly by Owner."
+    },
+    "/chapterComments/{commentId}": {
+      "schema": { "$ref": "#/entities/ChapterComment" },
+      "description": "Comments posted by verified non-banned readers on specific comic chapters."
+    },
+    "/visitorLogs/{logId}": {
+      "schema": { "$ref": "#/entities/VisitorLog" },
+      "description": "Owner-only visitor email, timestamp, and IP log."
+    },
+    "/bansByEmail/{emailId}": {
+      "schema": { "$ref": "#/entities/BanEntry" },
+      "description": "Banned email addresses (owner-managed; users can only check their own email)."
+    },
+    "/bansByIp/{ipDocId}": {
+      "schema": { "$ref": "#/entities/BanEntry" },
+      "description": "Owner-only banned IP addresses."
+    }
+  }
+}

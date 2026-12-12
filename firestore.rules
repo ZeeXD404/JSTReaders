@@ -1,0 +1,206 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isOwner(userId) {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.uid == userId
+        && request.auth.token.email is string
+        && !exists(/databases/$(database)/documents/bansByEmail/$(request.auth.token.email.lower()));
+    }
+
+    function isOwnerAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email is string
+        && request.auth.token.email.lower() == 'zencrimson18@gmail.com';
+    }
+
+    match /users/{userId} {
+      function validProfile(d) {
+        return d.keys().hasAll(['ownerId', 'displayName', 'createdAt', 'updatedAt'])
+          && d.keys().hasOnly(['ownerId', 'displayName', 'createdAt', 'updatedAt'])
+          && d.ownerId == request.auth.uid
+          && d.displayName is string && d.displayName.size() <= 80
+          && d.updatedAt == request.time;
+      }
+
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+      allow create: if isOwner(userId) && userId.size() <= 128 && userId.matches('^[a-zA-Z0-9_\\-]+$')
+        && validProfile(request.resource.data) && request.resource.data.createdAt == request.time;
+      allow update: if isOwner(userId)
+        && validProfile(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'updatedAt']);
+      allow delete: if isOwner(userId);
+    }
+
+    match /users/{userId}/library/{comicDocId} {
+      function validLibrary(d) {
+        return d.keys().hasAll(['ownerId', 'comicId', 'title', 'provider', 'type', 'category', 'addedAt', 'updatedAt'])
+          && d.keys().hasOnly(['ownerId', 'comicId', 'title', 'coverUrl', 'provider', 'type', 'category', 'latestChapter', 'addedAt', 'updatedAt'])
+          && d.ownerId == request.auth.uid
+          && d.comicId is string && d.comicId.size() <= 180
+          && d.title is string && d.title.size() <= 200
+          && d.provider in ['komiku', 'mangadex', 'shinigami', 'aquareader', 'custom']
+          && d.type in ['manga', 'manhwa', 'manhua', 'unknown']
+          && d.category in ['reading', 'plan', 'completed', 'favorites', 'hidden']
+          && d.updatedAt == request.time;
+      }
+
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+      allow create: if isOwner(userId) && comicDocId.size() <= 128 && comicDocId.matches('^[a-zA-Z0-9_\\-]+$')
+        && validLibrary(request.resource.data) && request.resource.data.addedAt == request.time;
+      allow update: if isOwner(userId)
+        && validLibrary(request.resource.data)
+        && request.resource.data.comicId == resource.data.comicId
+        && request.resource.data.addedAt == resource.data.addedAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['title', 'coverUrl', 'provider', 'type', 'category', 'latestChapter', 'updatedAt']);
+      allow delete: if isOwner(userId);
+    }
+
+    match /users/{userId}/history/{comicDocId} {
+      function validHistory(d) {
+        return d.keys().hasAll(['ownerId', 'comicId', 'title', 'provider', 'type', 'lastChapterId', 'lastChapterNumber', 'lastPageIndex', 'updatedAt'])
+          && d.keys().hasOnly(['ownerId', 'comicId', 'title', 'coverUrl', 'provider', 'type', 'lastChapterId', 'lastChapterNumber', 'lastChapterTitle', 'lastPageIndex', 'totalPages', 'scrollRatio', 'recentChapterIds', 'updatedAt'])
+          && d.ownerId == request.auth.uid
+          && d.comicId is string && d.comicId.size() <= 180
+          && d.title is string && d.title.size() <= 200
+          && d.lastChapterId is string && d.lastChapterId.size() <= 200
+          && d.lastPageIndex is number && d.lastPageIndex >= 0
+          && (!('recentChapterIds' in d) || (d.recentChapterIds is list && d.recentChapterIds.size() <= 200))
+          && d.updatedAt == request.time;
+      }
+
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+      allow create: if isOwner(userId) && comicDocId.size() <= 128 && comicDocId.matches('^[a-zA-Z0-9_\\-]+$')
+        && validHistory(request.resource.data);
+      allow update: if isOwner(userId)
+        && validHistory(request.resource.data)
+        && request.resource.data.comicId == resource.data.comicId
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['title', 'coverUrl', 'provider', 'type', 'lastChapterId', 'lastChapterNumber', 'lastChapterTitle', 'lastPageIndex', 'totalPages', 'scrollRatio', 'recentChapterIds', 'updatedAt']);
+      allow delete: if isOwner(userId);
+    }
+
+    match /users/{userId}/settings/{settingDocId} {
+      function validPrefs(d) {
+        return d.keys().hasAll(['ownerId', 'theme', 'readerMode', 'readingDirection', 'imageQuality', 'readerWidth', 'showHiddenCategory', 'updatedAt'])
+          && d.keys().hasOnly(['ownerId', 'theme', 'readerMode', 'readingDirection', 'imageQuality', 'readerWidth', 'showHiddenCategory', 'updatedAt'])
+          && d.ownerId == request.auth.uid
+          && d.theme in ['dark', 'light']
+          && d.readerMode in ['auto', 'vertical', 'single', 'double']
+          && d.showHiddenCategory is bool
+          && d.updatedAt == request.time;
+      }
+
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+      allow create: if isOwner(userId) && settingDocId.size() <= 128 && settingDocId.matches('^[a-zA-Z0-9_\\-]+$')
+        && validPrefs(request.resource.data);
+      allow update: if isOwner(userId)
+        && validPrefs(request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['theme', 'readerMode', 'readingDirection', 'imageQuality', 'readerWidth', 'showHiddenCategory', 'updatedAt']);
+      allow delete: if isOwner(userId);
+    }
+
+    match /appConfig/{configId} {
+      function validAppConfig(d) {
+        return d.keys().hasAll(['activeProvider', 'customApiUrl', 'updatedBy', 'updatedAt'])
+          && d.keys().hasOnly(['activeProvider', 'customApiUrl', 'updatedBy', 'updatedAt'])
+          && d.activeProvider in ['auto', 'komiku', 'mangadex', 'shinigami', 'aquareader', 'custom']
+          && d.customApiUrl is string && d.customApiUrl.size() <= 300
+          && d.updatedBy is string && d.updatedBy.size() <= 120
+          && d.updatedAt == request.time;
+      }
+
+      allow get: if request.auth != null && request.auth.token.email_verified == true;
+      allow list: if false;
+      allow create, update: if isOwnerAdmin() && configId == 'sourceSettings' && validAppConfig(request.resource.data);
+      allow delete: if isOwnerAdmin();
+    }
+
+    match /chapterComments/{commentId} {
+      function validComment(d) {
+        return d.keys().hasAll(['comicId', 'chapterKey', 'authorId', 'authorName', 'content', 'createdAt'])
+          && d.keys().hasOnly(['comicId', 'chapterKey', 'authorId', 'authorName', 'content', 'createdAt'])
+          && d.authorId == request.auth.uid
+          && d.comicId is string && d.comicId.size() >= 1 && d.comicId.size() <= 180
+          && d.chapterKey is string && d.chapterKey.size() >= 1 && d.chapterKey.size() <= 120
+          && d.authorName is string && d.authorName.size() >= 1 && d.authorName.size() <= 80
+          && d.content is string && d.content.size() >= 1 && d.content.size() <= 500
+          && d.createdAt == request.time;
+      }
+
+      allow get, list: if request.auth != null && request.auth.token.email_verified == true;
+      allow create: if request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email is string
+        && !exists(/databases/$(database)/documents/bansByEmail/$(request.auth.token.email.lower()))
+        && validComment(request.resource.data);
+      allow update: if false;
+      allow delete: if isOwnerAdmin()
+        || (request.auth != null && request.auth.token.email_verified == true && resource.data.authorId == request.auth.uid);
+    }
+
+    match /visitorLogs/{logId} {
+      function validVisitorLog(d) {
+        return d.keys().hasAll(['userId', 'email', 'ip', 'userAgent', 'visitedAt'])
+          && d.keys().hasOnly(['userId', 'email', 'ip', 'userAgent', 'visitedAt'])
+          && d.userId == request.auth.uid
+          && d.email is string && d.email == request.auth.token.email.lower()
+          && d.ip is string && d.ip.size() >= 1 && d.ip.size() <= 64
+          && d.userAgent is string && d.userAgent.size() <= 200
+          && d.visitedAt == request.time;
+      }
+
+      allow get, list, delete: if isOwnerAdmin();
+      allow create: if request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email is string
+        && validVisitorLog(request.resource.data);
+      allow update: if false;
+    }
+
+    match /bansByEmail/{emailId} {
+      function validBan(d) {
+        return d.keys().hasAll(['target', 'reason', 'bannedBy', 'createdAt'])
+          && d.keys().hasOnly(['target', 'reason', 'bannedBy', 'createdAt'])
+          && d.target is string && d.target.size() >= 3 && d.target.size() <= 160
+          && d.reason is string && d.reason.size() <= 200
+          && d.bannedBy is string && d.bannedBy.size() <= 160
+          && d.createdAt == request.time;
+      }
+
+      allow get: if isOwnerAdmin()
+        || (request.auth != null && request.auth.token.email_verified == true
+            && request.auth.token.email is string
+            && request.auth.token.email.lower() == emailId);
+      allow list: if isOwnerAdmin();
+      allow create, update: if isOwnerAdmin() && validBan(request.resource.data);
+      allow delete: if isOwnerAdmin();
+    }
+
+    match /bansByIp/{ipDocId} {
+      function validIpBan(d) {
+        return d.keys().hasAll(['target', 'reason', 'bannedBy', 'createdAt'])
+          && d.keys().hasOnly(['target', 'reason', 'bannedBy', 'createdAt'])
+          && d.target is string && d.target.size() >= 3 && d.target.size() <= 64
+          && d.reason is string && d.reason.size() <= 200
+          && d.bannedBy is string && d.bannedBy.size() <= 160
+          && d.createdAt == request.time;
+      }
+
+      allow get, list, delete: if isOwnerAdmin();
+      allow create, update: if isOwnerAdmin() && validIpBan(request.resource.data);
+    }
+  }
+}
