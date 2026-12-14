@@ -1,0 +1,2126 @@
+[
+  {
+    "id": "2035",
+    "name": "2035",
+    "assetUrl": "/assets/discord-nameplates/2035.webm",
+    "originalFile": "2035",
+    "category": "gaming_cyber",
+    "categoryLabel": "Gaming & Cyber",
+    "posterUrl": "/assets/discord-nameplates/posters/2035.webp"
+  },
+  {
+    "id": "algeria",
+    "name": "Algeria",
+    "assetUrl": "/assets/discord-nameplates/algeria.webm",
+    "originalFile": "algeria",
+    "category": "countries",
+    "categoryLabel": "Flags & Nations",
+    "posterUrl": "/assets/discord-nameplates/posters/algeria.webp"
+  },
+  {
+    "id": "andy_s_room_clouds",
+    "name": "Andy'S Room Clouds",
+    "assetUrl": "/assets/discord-nameplates/andy_s_room_clouds.webm",
+    "originalFile": "andy's_room_clouds",
+    "category": "nature_elements",
+    "categoryLabel": "Nature & Elements",
+    "posterUrl": "/assets/discord-nameplates/posters/andy_s_room_clouds.webp"
+  },
+  {
+    "id": "angels",
+    "name": "Angels",
+    "assetUrl": "/assets/discord-nameplates/angels.webm",
+    "originalFile": "angels",
+    "category": "fantasy_magic",
+    "categoryLabel": "Fantasy & Magic",
+    "posterUrl": "/assets/discord-nameplates/posters/angels.webp"
+  },
+  {
+    "id": "aquarius",
+    "name": "Aquarius",
+    "assetUrl": "/assets/discord-nameplates/aquarius.webm",
+    "originalFile": "aquarius",
+    "category": "zodiac",
+    "categoryLabel": "Zodiac & Stars",
+    "posterUrl": "/assets/discord-nameplates/posters/aquarius.webp"
+  },
+  {
+    "id": "argentina",
+    "name": "Argentina",
+    "assetUrl": "/assets/discord-nameplates/argentina.webm",
+    "originalFile": "argentina",
+    "category": "countries",
+    "categoryLabel": "Flags & Nations",
+    "posterUrl": "/assets/discord-nameplates/posters/argentina.webp"
+  },
+  {
+    "id": "aries",
+    "name": "Aries",
+    "assetUrl": "/assets/discord-nameplates/aries.webm",
+    "originalFile": "aries",
+    "category": "zodiac",
+    "categoryLabel": "Zodiac & Stars",
+    "posterUrl": "/assets/discord-nameplates/posters/aries.webp"
+  },
+  {
+    "id": "aurora",
+    "name": "Aurora",
+    "assetUrl": "/assets/discord-nameplates/aurora.webm",
+    "originalFile": "aurora",
+    "category": "nature_elements",
+    "categoryLabel": "Nature & Elements",
+    "posterUrl": "/assets/discord-nameplates/posters/aurora.webp"
+  },
+  {
+    "id": "australia",
+    "name": "Australia",
+    "assetUrl": "/assets/discord-nameplates/australia.webm",
+    "originalFile": "australia",
+    "category": "countries",
+    "categoryLabel": "Flags & Nations",
+    "posterUrl": "/assets/discord-nameplates/posters/australia.webp"
+  },
+  {
+    "id": "austria",
+    "name": "Austria",
+    "assetUrl": "/assets/discord-nameplates/austria.webm",
+    "originalFile": "austria",
+    "category": "countries",
+    "categoryLabel": "Flags & Nations",
+    "posterUrl": "/assets/discord-nameplates/posters/austria.webp"
+  },
+  {
+    "id": "autumn_breeze",
+    "name": "Autumn Breeze",
+    "assetUrl": "/assets/discord-nameplates/autumn_breeze.webm",
+    "originalFile": "autumn_breeze",
+    "category": "nature_elements",
+    "categoryLabel": "Nature & Elements",
+    "posterUrl": "/assets/discord-nameplates/posters/autumn_breeze.webp"
+  },
+  {
+    "id": "badtz_maru",
+    "name": "Badtz Maru",
+    "assetUrl": "/assets/discord-nameplates/badtz_maru.webm",
+    "originalFile": "badtz_maru",
+    "category": "cute_anime",
+    "categoryLabel": "Cute & Anime",
+    "posterUrl": "/assets/discord-nameplates/posters/badtz_maru.webp"
+  },
+  {
+    "id": "banana_bliss",
+    "name": "Banana Bliss",
+    "assetUrl": "/assets/discord-nameplates/banana_bliss.webm",
+    "originalFile": "banana_bliss",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/banana_bliss.webp"
+  },
+  {
+    "id": "bb_8",
+    "name": "Bb 8",
+    "assetUrl": "/assets/discord-nameplates/bb_8.webm",
+    "originalFile": "bb_8",
+    "category": "gaming_cyber",
+    "categoryLabel": "Gaming & Cyber",
+    "posterUrl": "/assets/discord-nameplates/posters/bb_8.webp"
+  },
+  {
+    "id": "belgium",
+    "name": "Belgium",
+    "assetUrl": "/assets/discord-nameplates/belgium.webm",
+    "originalFile": "belgium",
+    "category": "countries",
+    "categoryLabel": "Flags & Nations",
+    "posterUrl": "/assets/discord-nameplates/posters/belgium.webp"
+  },
+  {
+    "id": "berry_bunny",
+    "name": "Berry Bunny",
+    "assetUrl": "/assets/discord-nameplates/berry_bunny.webm",
+    "originalFile": "berry_bunny",
+    "category": "cute_anime",
+    "categoryLabel": "Cute & Anime",
+    "posterUrl": "/assets/discord-nameplates/posters/berry_bunny.webp"
+  },
+  {
+    "id": "black_mana",
+    "name": "Black Mana",
+    "assetUrl": "/assets/discord-nameplates/black_mana.webm",
+    "originalFile": "black_mana",
+    "category": "gaming_cyber",
+    "categoryLabel": "Gaming & Cyber",
+    "posterUrl": "/assets/discord-nameplates/posters/black_mana.webp"
+  },
+  {
+    "id": "bloomling",
+    "name": "Bloomling",
+    "assetUrl": "/assets/discord-nameplates/bloomling.webm",
+    "originalFile": "bloomling",
+    "category": "cute_anime",
+    "categoryLabel": "Cute & Anime",
+    "posterUrl": "/assets/discord-nameplates/posters/bloomling.webp"
+  },
+  {
+    "id": "blossoming_branch",
+    "name": "Blossoming Branch",
+    "assetUrl": "/assets/discord-nameplates/blossoming_branch.webm",
+    "originalFile": "blossoming_branch",
+    "category": "nature_elements",
+    "categoryLabel": "Nature & Elements",
+    "posterUrl": "/assets/discord-nameplates/posters/blossoming_branch.webp"
+  },
+  {
+    "id": "blue_mana",
+    "name": "Blue Mana",
+    "assetUrl": "/assets/discord-nameplates/blue_mana.webm",
+    "originalFile": "blue_mana",
+    "category": "gaming_cyber",
+    "categoryLabel": "Gaming & Cyber",
+    "posterUrl": "/assets/discord-nameplates/posters/blue_mana.webp"
+  },
+  {
+    "id": "bonsai",
+    "name": "Bonsai",
+    "assetUrl": "/assets/discord-nameplates/bonsai.webm",
+    "originalFile": "bonsai",
+    "category": "nature_elements",
+    "categoryLabel": "Nature & Elements",
+    "posterUrl": "/assets/discord-nameplates/posters/bonsai.webp"
+  },
+  {
+    "id": "bosnia_herzegovina",
+    "name": "Bosnia And Herzegovina",
+    "assetUrl": "/assets/discord-nameplates/bosnia_herzegovina.webm",
+    "originalFile": "bosnia_&_herzegovina",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/bosnia_herzegovina.webp"
+  },
+  {
+    "id": "brazil",
+    "name": "Brazil",
+    "assetUrl": "/assets/discord-nameplates/brazil.webm",
+    "originalFile": "brazil",
+    "category": "countries",
+    "categoryLabel": "Flags & Nations",
+    "posterUrl": "/assets/discord-nameplates/posters/brazil.webp"
+  },
+  {
+    "id": "busy_bee",
+    "name": "Busy Bee",
+    "assetUrl": "/assets/discord-nameplates/busy_bee.webm",
+    "originalFile": "busy_bee",
+    "category": "cute_anime",
+    "categoryLabel": "Cute & Anime",
+    "posterUrl": "/assets/discord-nameplates/posters/busy_bee.webp"
+  },
+  {
+    "id": "buzz_lightyear",
+    "name": "Buzz Lightyear",
+    "assetUrl": "/assets/discord-nameplates/buzz_lightyear.webm",
+    "originalFile": "buzz_lightyear",
+    "category": "gaming_cyber",
+    "categoryLabel": "Gaming & Cyber",
+    "posterUrl": "/assets/discord-nameplates/posters/buzz_lightyear.webp"
+  },
+  {
+    "id": "bye_bye",
+    "name": "Bye Bye",
+    "assetUrl": "/assets/discord-nameplates/bye_bye.webm",
+    "originalFile": "bye_bye",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/bye_bye.webp"
+  },
+  {
+    "id": "c_america_caribbean",
+    "name": "C.America And Caribbean",
+    "assetUrl": "/assets/discord-nameplates/c_america_caribbean.webm",
+    "originalFile": "c.america_&_caribbean",
+    "category": "countries",
+    "categoryLabel": "Flags & Nations",
+    "posterUrl": "/assets/discord-nameplates/posters/c_america_caribbean.webp"
+  },
+  {
+    "id": "camo_master",
+    "name": "Camo Master",
+    "assetUrl": "/assets/discord-nameplates/camo_master.webm",
+    "originalFile": "camo_master",
+    "category": "gaming_cyber",
+    "categoryLabel": "Gaming & Cyber",
+    "posterUrl": "/assets/discord-nameplates/posters/camo_master.webp"
+  },
+  {
+    "id": "canada",
+    "name": "Canada",
+    "assetUrl": "/assets/discord-nameplates/canada.webm",
+    "originalFile": "canada",
+    "category": "countries",
+    "categoryLabel": "Flags & Nations",
+    "posterUrl": "/assets/discord-nameplates/posters/canada.webp"
+  },
+  {
+    "id": "cancer",
+    "name": "Cancer",
+    "assetUrl": "/assets/discord-nameplates/cancer.webm",
+    "originalFile": "cancer",
+    "category": "zodiac",
+    "categoryLabel": "Zodiac & Stars",
+    "posterUrl": "/assets/discord-nameplates/posters/cancer.webp"
+  },
+  {
+    "id": "capricorn",
+    "name": "Capricorn",
+    "assetUrl": "/assets/discord-nameplates/capricorn.webm",
+    "originalFile": "capricorn",
+    "category": "zodiac",
+    "categoryLabel": "Zodiac & Stars",
+    "posterUrl": "/assets/discord-nameplates/posters/capricorn.webp"
+  },
+  {
+    "id": "carbo_verde",
+    "name": "Carbo Verde",
+    "assetUrl": "/assets/discord-nameplates/carbo_verde.webm",
+    "originalFile": "carbo_verde",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/carbo_verde.webp"
+  },
+  {
+    "id": "cat_beans",
+    "name": "Cat Beans",
+    "assetUrl": "/assets/discord-nameplates/cat_beans.webm",
+    "originalFile": "cat_beans",
+    "category": "cute_anime",
+    "categoryLabel": "Cute & Anime",
+    "posterUrl": "/assets/discord-nameplates/posters/cat_beans.webp"
+  },
+  {
+    "id": "cherry_blossoms",
+    "name": "Cherry Blossoms",
+    "assetUrl": "/assets/discord-nameplates/cherry_blossoms.webm",
+    "originalFile": "cherry_blossoms",
+    "category": "nature_elements",
+    "categoryLabel": "Nature & Elements",
+    "posterUrl": "/assets/discord-nameplates/posters/cherry_blossoms.webp"
+  },
+  {
+    "id": "cherry_surprise",
+    "name": "Cherry Surprise",
+    "assetUrl": "/assets/discord-nameplates/cherry_surprise.webm",
+    "originalFile": "cherry_surprise",
+    "category": "nature_elements",
+    "categoryLabel": "Nature & Elements",
+    "posterUrl": "/assets/discord-nameplates/posters/cherry_surprise.webp"
+  },
+  {
+    "id": "chococat",
+    "name": "Chococat",
+    "assetUrl": "/assets/discord-nameplates/chococat.webm",
+    "originalFile": "chococat",
+    "category": "cute_anime",
+    "categoryLabel": "Cute & Anime",
+    "posterUrl": "/assets/discord-nameplates/posters/chococat.webp"
+  },
+  {
+    "id": "cinnamoroll",
+    "name": "Cinnamoroll",
+    "assetUrl": "/assets/discord-nameplates/cinnamoroll.webm",
+    "originalFile": "cinnamoroll",
+    "category": "cute_anime",
+    "categoryLabel": "Cute & Anime",
+    "posterUrl": "/assets/discord-nameplates/posters/cinnamoroll.webp"
+  },
+  {
+    "id": "cityscape",
+    "name": "Cityscape",
+    "assetUrl": "/assets/discord-nameplates/cityscape.webm",
+    "originalFile": "cityscape",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/cityscape.webp"
+  },
+  {
+    "id": "clappy_feet_base",
+    "name": "Clappy Feet (Base)",
+    "assetUrl": "/assets/discord-nameplates/clappy_feet_base.webm",
+    "originalFile": "clappy_feet_(base)",
+    "category": "cute_anime",
+    "categoryLabel": "Cute & Anime",
+    "posterUrl": "/assets/discord-nameplates/posters/clappy_feet_base.webp"
+  },
+  {
+    "id": "clappy_feet_dark",
+    "name": "Clappy Feet (Dark)",
+    "assetUrl": "/assets/discord-nameplates/clappy_feet_dark.webm",
+    "originalFile": "clappy_feet_(dark)",
+    "category": "cute_anime",
+    "categoryLabel": "Cute & Anime",
+    "posterUrl": "/assets/discord-nameplates/posters/clappy_feet_dark.webp"
+  },
+  {
+    "id": "clappy_feet_light",
+    "name": "Clappy Feet (Light)",
+    "assetUrl": "/assets/discord-nameplates/clappy_feet_light.webm",
+    "originalFile": "clappy_feet_(light)",
+    "category": "cute_anime",
+    "categoryLabel": "Cute & Anime",
+    "posterUrl": "/assets/discord-nameplates/posters/clappy_feet_light.webp"
+  },
+  {
+    "id": "clappy_feet_medium",
+    "name": "Clappy Feet (Medium)",
+    "assetUrl": "/assets/discord-nameplates/clappy_feet_medium.webm",
+    "originalFile": "clappy_feet_(medium)",
+    "category": "cute_anime",
+    "categoryLabel": "Cute & Anime",
+    "posterUrl": "/assets/discord-nameplates/posters/clappy_feet_medium.webp"
+  },
+  {
+    "id": "claptrap",
+    "name": "Claptrap",
+    "assetUrl": "/assets/discord-nameplates/claptrap.webm",
+    "originalFile": "claptrap",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/claptrap.webp"
+  },
+  {
+    "id": "cloud_nine",
+    "name": "Cloud Nine",
+    "assetUrl": "/assets/discord-nameplates/cloud_nine.webm",
+    "originalFile": "cloud_nine",
+    "category": "nature_elements",
+    "categoryLabel": "Nature & Elements",
+    "posterUrl": "/assets/discord-nameplates/posters/cloud_nine.webp"
+  },
+  {
+    "id": "colombia",
+    "name": "Colombia",
+    "assetUrl": "/assets/discord-nameplates/colombia.webm",
+    "originalFile": "colombia",
+    "category": "countries",
+    "categoryLabel": "Flags & Nations",
+    "posterUrl": "/assets/discord-nameplates/posters/colombia.webp"
+  },
+  {
+    "id": "cosmic_guardian",
+    "name": "Cosmic Guardian",
+    "assetUrl": "/assets/discord-nameplates/cosmic_guardian.webm",
+    "originalFile": "cosmic_guardian",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/cosmic_guardian.webp"
+  },
+  {
+    "id": "cosmic_storm",
+    "name": "Cosmic Storm",
+    "assetUrl": "/assets/discord-nameplates/cosmic_storm.webm",
+    "originalFile": "cosmic_storm",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/cosmic_storm.webp"
+  },
+  {
+    "id": "cosmic_twilight_flow_amethyst",
+    "name": "Cosmic Twilight Flow (Amethyst)",
+    "assetUrl": "/assets/discord-nameplates/cosmic_twilight_flow_amethyst.webm",
+    "originalFile": "cosmic_twilight_flow_(amethyst)",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/cosmic_twilight_flow_amethyst.webp"
+  },
+  {
+    "id": "cosmic_twilight_flow_beryl",
+    "name": "Cosmic Twilight Flow (Beryl)",
+    "assetUrl": "/assets/discord-nameplates/cosmic_twilight_flow_beryl.webm",
+    "originalFile": "cosmic_twilight_flow_(beryl)",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/cosmic_twilight_flow_beryl.webp"
+  },
+  {
+    "id": "cote_d_lvoire",
+    "name": "Cote D'Lvoire",
+    "assetUrl": "/assets/discord-nameplates/cote_d_lvoire.webm",
+    "originalFile": "cote_d'lvoire",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/cote_d_lvoire.webp"
+  },
+  {
+    "id": "cozy_cat",
+    "name": "Cozy Cat",
+    "assetUrl": "/assets/discord-nameplates/cozy_cat.webm",
+    "originalFile": "cozy_cat",
+    "category": "cute_anime",
+    "categoryLabel": "Cute & Anime",
+    "posterUrl": "/assets/discord-nameplates/posters/cozy_cat.webp"
+  },
+  {
+    "id": "crimson_stallion",
+    "name": "Crimson Stallion",
+    "assetUrl": "/assets/discord-nameplates/crimson_stallion.webm",
+    "originalFile": "crimson_stallion",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/crimson_stallion.webp"
+  },
+  {
+    "id": "croatia",
+    "name": "Croatia",
+    "assetUrl": "/assets/discord-nameplates/croatia.webm",
+    "originalFile": "croatia",
+    "category": "countries",
+    "categoryLabel": "Flags & Nations",
+    "posterUrl": "/assets/discord-nameplates/posters/croatia.webp"
+  },
+  {
+    "id": "curacao",
+    "name": "Curacao",
+    "assetUrl": "/assets/discord-nameplates/curacao.webm",
+    "originalFile": "curacao",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/curacao.webp"
+  },
+  {
+    "id": "cutesy_bow",
+    "name": "Cutesy Bow",
+    "assetUrl": "/assets/discord-nameplates/cutesy_bow.webm",
+    "originalFile": "cutesy_bow",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/cutesy_bow.webp"
+  },
+  {
+    "id": "czechia",
+    "name": "Czechia",
+    "assetUrl": "/assets/discord-nameplates/czechia.webm",
+    "originalFile": "czechia",
+    "category": "countries",
+    "categoryLabel": "Flags & Nations",
+    "posterUrl": "/assets/discord-nameplates/posters/czechia.webp"
+  },
+  {
+    "id": "d20_roll",
+    "name": "D20 Roll",
+    "assetUrl": "/assets/discord-nameplates/d20_roll.webm",
+    "originalFile": "d20_roll",
+    "category": "gaming_cyber",
+    "categoryLabel": "Gaming & Cyber",
+    "posterUrl": "/assets/discord-nameplates/posters/d20_roll.webp"
+  },
+  {
+    "id": "daisy_dream_bubbles",
+    "name": "Daisy Dream Bubbles",
+    "assetUrl": "/assets/discord-nameplates/daisy_dream_bubbles.webm",
+    "originalFile": "daisy_dream_bubbles",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/daisy_dream_bubbles.webp"
+  },
+  {
+    "id": "dark_roses",
+    "name": "Dark Roses",
+    "assetUrl": "/assets/discord-nameplates/dark_roses.webm",
+    "originalFile": "dark_roses",
+    "category": "nature_elements",
+    "categoryLabel": "Nature & Elements",
+    "posterUrl": "/assets/discord-nameplates/posters/dark_roses.webp"
+  },
+  {
+    "id": "darth_vader",
+    "name": "Darth Vader",
+    "assetUrl": "/assets/discord-nameplates/darth_vader.webm",
+    "originalFile": "darth_vader",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/darth_vader.webp"
+  },
+  {
+    "id": "donlad_splish_splash",
+    "name": "Donlad Splish Splash",
+    "assetUrl": "/assets/discord-nameplates/donlad_splish_splash.webm",
+    "originalFile": "donlad_splish_splash",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/donlad_splish_splash.webp"
+  },
+  {
+    "id": "dr_congo",
+    "name": "Dr Congo",
+    "assetUrl": "/assets/discord-nameplates/dr_congo.webm",
+    "originalFile": "dr_congo",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/dr_congo.webp"
+  },
+  {
+    "id": "dragon_ball",
+    "name": "Dragon Ball",
+    "assetUrl": "/assets/discord-nameplates/dragon_ball.webm",
+    "originalFile": "dragon_ball",
+    "category": "fantasy_magic",
+    "categoryLabel": "Fantasy & Magic",
+    "posterUrl": "/assets/discord-nameplates/posters/dragon_ball.webp"
+  },
+  {
+    "id": "dream_waves",
+    "name": "Dream Waves",
+    "assetUrl": "/assets/discord-nameplates/dream_waves.webm",
+    "originalFile": "dream_waves",
+    "category": "nature_elements",
+    "categoryLabel": "Nature & Elements",
+    "posterUrl": "/assets/discord-nameplates/posters/dream_waves.webp"
+  },
+  {
+    "id": "east_asia_oceania",
+    "name": "East Asia And Oceania",
+    "assetUrl": "/assets/discord-nameplates/east_asia_oceania.webm",
+    "originalFile": "east_asia_&_oceania",
+    "category": "nature_elements",
+    "categoryLabel": "Nature & Elements",
+    "posterUrl": "/assets/discord-nameplates/posters/east_asia_oceania.webp"
+  },
+  {
+    "id": "ecuador",
+    "name": "Ecuador",
+    "assetUrl": "/assets/discord-nameplates/ecuador.webm",
+    "originalFile": "ecuador",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/ecuador.webp"
+  },
+  {
+    "id": "egypt",
+    "name": "Egypt",
+    "assetUrl": "/assets/discord-nameplates/egypt.webm",
+    "originalFile": "egypt",
+    "category": "countries",
+    "categoryLabel": "Flags & Nations",
+    "posterUrl": "/assets/discord-nameplates/posters/egypt.webp"
+  },
+  {
+    "id": "elysian_tides",
+    "name": "Elysian Tides",
+    "assetUrl": "/assets/discord-nameplates/elysian_tides.webm",
+    "originalFile": "elysian_tides",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/elysian_tides.webp"
+  },
+  {
+    "id": "encom_grid",
+    "name": "Encom Grid",
+    "assetUrl": "/assets/discord-nameplates/encom_grid.webm",
+    "originalFile": "encom_grid",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/encom_grid.webp"
+  },
+  {
+    "id": "encore_orange",
+    "name": "Encore! (Orange)",
+    "assetUrl": "/assets/discord-nameplates/encore_orange.webm",
+    "originalFile": "encore!_(orange)",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/encore_orange.webp"
+  },
+  {
+    "id": "encore_teal",
+    "name": "Encore! (Teal)",
+    "assetUrl": "/assets/discord-nameplates/encore_teal.webm",
+    "originalFile": "encore!_(teal)",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/encore_teal.webp"
+  },
+  {
+    "id": "england",
+    "name": "England",
+    "assetUrl": "/assets/discord-nameplates/england.webm",
+    "originalFile": "england",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/england.webp"
+  },
+  {
+    "id": "fairies",
+    "name": "Fairies",
+    "assetUrl": "/assets/discord-nameplates/fairies.webm",
+    "originalFile": "fairies",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/fairies.webp"
+  },
+  {
+    "id": "falling_stars",
+    "name": "Falling Stars",
+    "assetUrl": "/assets/discord-nameplates/falling_stars.webm",
+    "originalFile": "falling_stars",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/falling_stars.webp"
+  },
+  {
+    "id": "firefly_meadow",
+    "name": "Firefly Meadow",
+    "assetUrl": "/assets/discord-nameplates/firefly_meadow.webm",
+    "originalFile": "firefly_meadow",
+    "category": "nature_elements",
+    "categoryLabel": "Nature & Elements",
+    "posterUrl": "/assets/discord-nameplates/posters/firefly_meadow.webp"
+  },
+  {
+    "id": "fluttering_static",
+    "name": "Fluttering Static",
+    "assetUrl": "/assets/discord-nameplates/fluttering_static.webm",
+    "originalFile": "fluttering_static",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/fluttering_static.webp"
+  },
+  {
+    "id": "france",
+    "name": "France",
+    "assetUrl": "/assets/discord-nameplates/france.webm",
+    "originalFile": "france",
+    "category": "countries",
+    "categoryLabel": "Flags & Nations",
+    "posterUrl": "/assets/discord-nameplates/posters/france.webp"
+  },
+  {
+    "id": "gemini",
+    "name": "Gemini",
+    "assetUrl": "/assets/discord-nameplates/gemini.webm",
+    "originalFile": "gemini",
+    "category": "zodiac",
+    "categoryLabel": "Zodiac & Stars",
+    "posterUrl": "/assets/discord-nameplates/posters/gemini.webp"
+  },
+  {
+    "id": "germany",
+    "name": "Germany",
+    "assetUrl": "/assets/discord-nameplates/germany.webm",
+    "originalFile": "germany",
+    "category": "countries",
+    "categoryLabel": "Flags & Nations",
+    "posterUrl": "/assets/discord-nameplates/posters/germany.webp"
+  },
+  {
+    "id": "ghana",
+    "name": "Ghana",
+    "assetUrl": "/assets/discord-nameplates/ghana.webm",
+    "originalFile": "ghana",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/ghana.webp"
+  },
+  {
+    "id": "glitch",
+    "name": "Glitch",
+    "assetUrl": "/assets/discord-nameplates/glitch.webm",
+    "originalFile": "glitch",
+    "category": "gaming_cyber",
+    "categoryLabel": "Gaming & Cyber",
+    "posterUrl": "/assets/discord-nameplates/posters/glitch.webp"
+  },
+  {
+    "id": "glowies",
+    "name": "Glowies",
+    "assetUrl": "/assets/discord-nameplates/glowies.webm",
+    "originalFile": "glowies",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/glowies.webp"
+  },
+  {
+    "id": "go_sports",
+    "name": "Go Sports!",
+    "assetUrl": "/assets/discord-nameplates/go_sports.webm",
+    "originalFile": "go_sports!",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/go_sports.webp"
+  },
+  {
+    "id": "gomah",
+    "name": "Gomah",
+    "assetUrl": "/assets/discord-nameplates/gomah.webm",
+    "originalFile": "gomah",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/gomah.webp"
+  },
+  {
+    "id": "goofy_happy_tune",
+    "name": "Goofy Happy Tune",
+    "assetUrl": "/assets/discord-nameplates/goofy_happy_tune.webm",
+    "originalFile": "goofy_happy_tune",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/goofy_happy_tune.webp"
+  },
+  {
+    "id": "gothic_arches",
+    "name": "Gothic Arches",
+    "assetUrl": "/assets/discord-nameplates/gothic_arches.webm",
+    "originalFile": "gothic_arches",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/gothic_arches.webp"
+  },
+  {
+    "id": "green_mana",
+    "name": "Green Mana",
+    "assetUrl": "/assets/discord-nameplates/green_mana.webm",
+    "originalFile": "green_mana",
+    "category": "gaming_cyber",
+    "categoryLabel": "Gaming & Cyber",
+    "posterUrl": "/assets/discord-nameplates/posters/green_mana.webp"
+  },
+  {
+    "id": "grogu",
+    "name": "Grogu",
+    "assetUrl": "/assets/discord-nameplates/grogu.webm",
+    "originalFile": "grogu",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/grogu.webp"
+  },
+  {
+    "id": "gudetama",
+    "name": "Gudetama",
+    "assetUrl": "/assets/discord-nameplates/gudetama.webm",
+    "originalFile": "gudetama",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/gudetama.webp"
+  },
+  {
+    "id": "haiti",
+    "name": "Haiti",
+    "assetUrl": "/assets/discord-nameplates/haiti.webm",
+    "originalFile": "haiti",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/haiti.webp"
+  },
+  {
+    "id": "heart_s_reflection",
+    "name": "Heart'S Reflection",
+    "assetUrl": "/assets/discord-nameplates/heart_s_reflection.webm",
+    "originalFile": "heart's_reflection",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/heart_s_reflection.webp"
+  },
+  {
+    "id": "hello_kitty",
+    "name": "Hello Kitty",
+    "assetUrl": "/assets/discord-nameplates/hello_kitty.webm",
+    "originalFile": "hello_kitty",
+    "category": "cute_anime",
+    "categoryLabel": "Cute & Anime",
+    "posterUrl": "/assets/discord-nameplates/posters/hello_kitty.webp"
+  },
+  {
+    "id": "hermit_s_lantern",
+    "name": "Hermit'S Lantern",
+    "assetUrl": "/assets/discord-nameplates/hermit_s_lantern.webm",
+    "originalFile": "hermit's_lantern",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/hermit_s_lantern.webp"
+  },
+  {
+    "id": "hoppy_boi_s_perch",
+    "name": "Hoppy Boi'S Perch",
+    "assetUrl": "/assets/discord-nameplates/hoppy_boi_s_perch.webm",
+    "originalFile": "hoppy_boi's_perch",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/hoppy_boi_s_perch.webp"
+  },
+  {
+    "id": "hot_dog",
+    "name": "Hot Dog",
+    "assetUrl": "/assets/discord-nameplates/hot_dog.webm",
+    "originalFile": "hot_dog",
+    "category": "cute_anime",
+    "categoryLabel": "Cute & Anime",
+    "posterUrl": "/assets/discord-nameplates/posters/hot_dog.webp"
+  },
+  {
+    "id": "hunny_bunnies",
+    "name": "Hunny Bunnies",
+    "assetUrl": "/assets/discord-nameplates/hunny_bunnies.webm",
+    "originalFile": "hunny_bunnies",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/hunny_bunnies.webp"
+  },
+  {
+    "id": "hyperspace",
+    "name": "Hyperspace",
+    "assetUrl": "/assets/discord-nameplates/hyperspace.webm",
+    "originalFile": "hyperspace",
+    "category": "gaming_cyber",
+    "categoryLabel": "Gaming & Cyber",
+    "posterUrl": "/assets/discord-nameplates/posters/hyperspace.webp"
+  },
+  {
+    "id": "ichi_nyan",
+    "name": "Ichi Nyan",
+    "assetUrl": "/assets/discord-nameplates/ichi_nyan.webm",
+    "originalFile": "ichi_nyan",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/ichi_nyan.webp"
+  },
+  {
+    "id": "infinite_swirl",
+    "name": "Infinite Swirl",
+    "assetUrl": "/assets/discord-nameplates/infinite_swirl.webm",
+    "originalFile": "infinite_swirl",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/infinite_swirl.webp"
+  },
+  {
+    "id": "iran",
+    "name": "Iran",
+    "assetUrl": "/assets/discord-nameplates/iran.webm",
+    "originalFile": "iran",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/iran.webp"
+  },
+  {
+    "id": "iraq",
+    "name": "Iraq",
+    "assetUrl": "/assets/discord-nameplates/iraq.webm",
+    "originalFile": "iraq",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/iraq.webp"
+  },
+  {
+    "id": "japan",
+    "name": "Japan",
+    "assetUrl": "/assets/discord-nameplates/japan.webm",
+    "originalFile": "japan",
+    "category": "countries",
+    "categoryLabel": "Flags & Nations",
+    "posterUrl": "/assets/discord-nameplates/posters/japan.webp"
+  },
+  {
+    "id": "jordan",
+    "name": "Jordan",
+    "assetUrl": "/assets/discord-nameplates/jordan.webm",
+    "originalFile": "jordan",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/jordan.webp"
+  },
+  {
+    "id": "k_heart_base",
+    "name": "K Heart (Base)",
+    "assetUrl": "/assets/discord-nameplates/k_heart_base.webm",
+    "originalFile": "k_heart_(base)",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/k_heart_base.webp"
+  },
+  {
+    "id": "k_heart_dark",
+    "name": "K Heart (Dark)",
+    "assetUrl": "/assets/discord-nameplates/k_heart_dark.webm",
+    "originalFile": "k_heart_(dark)",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/k_heart_dark.webp"
+  },
+  {
+    "id": "k_heart_light",
+    "name": "K Heart (Light)",
+    "assetUrl": "/assets/discord-nameplates/k_heart_light.webm",
+    "originalFile": "k_heart_(light)",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/k_heart_light.webp"
+  },
+  {
+    "id": "k_heart_medium",
+    "name": "K Heart (Medium)",
+    "assetUrl": "/assets/discord-nameplates/k_heart_medium.webm",
+    "originalFile": "k_heart_(medium)",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/k_heart_medium.webp"
+  },
+  {
+    "id": "koi_pond",
+    "name": "Koi Pond",
+    "assetUrl": "/assets/discord-nameplates/koi_pond.webm",
+    "originalFile": "koi_pond",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/koi_pond.webp"
+  },
+  {
+    "id": "kuromi_x_my_melody",
+    "name": "Kuromi X My Melody",
+    "assetUrl": "/assets/discord-nameplates/kuromi_x_my_melody.webm",
+    "originalFile": "kuromi_x_my_melody",
+    "category": "cute_anime",
+    "categoryLabel": "Cute & Anime",
+    "posterUrl": "/assets/discord-nameplates/posters/kuromi_x_my_melody.webp"
+  },
+  {
+    "id": "ladybug_lulau",
+    "name": "Ladybug Lulau",
+    "assetUrl": "/assets/discord-nameplates/ladybug_lulau.webm",
+    "originalFile": "ladybug_lulau",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/ladybug_lulau.webp"
+  },
+  {
+    "id": "leo",
+    "name": "Leo",
+    "assetUrl": "/assets/discord-nameplates/leo.webm",
+    "originalFile": "leo",
+    "category": "zodiac",
+    "categoryLabel": "Zodiac & Stars",
+    "posterUrl": "/assets/discord-nameplates/posters/leo.webp"
+  },
+  {
+    "id": "libra",
+    "name": "Libra",
+    "assetUrl": "/assets/discord-nameplates/libra.webm",
+    "originalFile": "libra",
+    "category": "zodiac",
+    "categoryLabel": "Zodiac & Stars",
+    "posterUrl": "/assets/discord-nameplates/posters/libra.webp"
+  },
+  {
+    "id": "light_wall_blue",
+    "name": "Light Wall (Blue)",
+    "assetUrl": "/assets/discord-nameplates/light_wall_blue.webm",
+    "originalFile": "light_wall_(blue)",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/light_wall_blue.webp"
+  },
+  {
+    "id": "light_wall_red",
+    "name": "Light Wall (Red)",
+    "assetUrl": "/assets/discord-nameplates/light_wall_red.webm",
+    "originalFile": "light_wall_(red)",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/light_wall_red.webp"
+  },
+  {
+    "id": "lil_inchy",
+    "name": "Lil' Inchy",
+    "assetUrl": "/assets/discord-nameplates/lil_inchy.webm",
+    "originalFile": "lil'_inchy",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/lil_inchy.webp"
+  },
+  {
+    "id": "lil_stinker",
+    "name": "Lil Stinker",
+    "assetUrl": "/assets/discord-nameplates/lil_stinker.webm",
+    "originalFile": "lil_stinker",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/lil_stinker.webp"
+  },
+  {
+    "id": "lone_wolf",
+    "name": "Lone Wolf",
+    "assetUrl": "/assets/discord-nameplates/lone_wolf.webm",
+    "originalFile": "lone_wolf",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/lone_wolf.webp"
+  },
+  {
+    "id": "lotus_laterns",
+    "name": "Lotus Laterns",
+    "assetUrl": "/assets/discord-nameplates/lotus_laterns.webm",
+    "originalFile": "lotus_laterns",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/lotus_laterns.webp"
+  },
+  {
+    "id": "love_meter",
+    "name": "Love Meter",
+    "assetUrl": "/assets/discord-nameplates/love_meter.webm",
+    "originalFile": "love_meter",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/love_meter.webp"
+  },
+  {
+    "id": "lucky_bunny",
+    "name": "Lucky Bunny",
+    "assetUrl": "/assets/discord-nameplates/lucky_bunny.webm",
+    "originalFile": "lucky_bunny",
+    "category": "cute_anime",
+    "categoryLabel": "Cute & Anime",
+    "posterUrl": "/assets/discord-nameplates/posters/lucky_bunny.webp"
+  },
+  {
+    "id": "lucky_clover",
+    "name": "Lucky Clover",
+    "assetUrl": "/assets/discord-nameplates/lucky_clover.webm",
+    "originalFile": "lucky_clover",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/lucky_clover.webp"
+  },
+  {
+    "id": "luna_moth",
+    "name": "Luna Moth",
+    "assetUrl": "/assets/discord-nameplates/luna_moth.webm",
+    "originalFile": "luna_moth",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/luna_moth.webp"
+  },
+  {
+    "id": "magic_hearts_blue",
+    "name": "Magic Hearts (Blue)",
+    "assetUrl": "/assets/discord-nameplates/magic_hearts_blue.webm",
+    "originalFile": "magic_hearts_(blue)",
+    "category": "fantasy_magic",
+    "categoryLabel": "Fantasy & Magic",
+    "posterUrl": "/assets/discord-nameplates/posters/magic_hearts_blue.webp"
+  },
+  {
+    "id": "magic_hearts_orange",
+    "name": "Magic Hearts (Orange)",
+    "assetUrl": "/assets/discord-nameplates/magic_hearts_orange.webm",
+    "originalFile": "magic_hearts_(orange)",
+    "category": "fantasy_magic",
+    "categoryLabel": "Fantasy & Magic",
+    "posterUrl": "/assets/discord-nameplates/posters/magic_hearts_orange.webp"
+  },
+  {
+    "id": "magic_mists",
+    "name": "Magic Mists",
+    "assetUrl": "/assets/discord-nameplates/magic_mists.webm",
+    "originalFile": "magic_mists",
+    "category": "fantasy_magic",
+    "categoryLabel": "Fantasy & Magic",
+    "posterUrl": "/assets/discord-nameplates/posters/magic_mists.webp"
+  },
+  {
+    "id": "mando",
+    "name": "Mando",
+    "assetUrl": "/assets/discord-nameplates/mando.webm",
+    "originalFile": "mando",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/mando.webp"
+  },
+  {
+    "id": "mando_and_grogu",
+    "name": "Mando And Grogu",
+    "assetUrl": "/assets/discord-nameplates/mando_and_grogu.webm",
+    "originalFile": "mando_and_grogu",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/mando_and_grogu.webp"
+  },
+  {
+    "id": "manifesting_magic",
+    "name": "Manifesting Magic",
+    "assetUrl": "/assets/discord-nameplates/manifesting_magic.webm",
+    "originalFile": "manifesting_magic",
+    "category": "fantasy_magic",
+    "categoryLabel": "Fantasy & Magic",
+    "posterUrl": "/assets/discord-nameplates/posters/manifesting_magic.webp"
+  },
+  {
+    "id": "mexico",
+    "name": "Mexico",
+    "assetUrl": "/assets/discord-nameplates/mexico.webm",
+    "originalFile": "mexico",
+    "category": "countries",
+    "categoryLabel": "Flags & Nations",
+    "posterUrl": "/assets/discord-nameplates/posters/mexico.webp"
+  },
+  {
+    "id": "mickey_twinkle_star",
+    "name": "Mickey Twinkle Star",
+    "assetUrl": "/assets/discord-nameplates/mickey_twinkle_star.webm",
+    "originalFile": "mickey_twinkle_star",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/mickey_twinkle_star.webp"
+  },
+  {
+    "id": "middle_east_c_asia",
+    "name": "Middle East And C.Asia",
+    "assetUrl": "/assets/discord-nameplates/middle_east_c_asia.webm",
+    "originalFile": "middle_east_&_c.asia",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/middle_east_c_asia.webp"
+  },
+  {
+    "id": "midnight_mantas",
+    "name": "Midnight Mantas",
+    "assetUrl": "/assets/discord-nameplates/midnight_mantas.webm",
+    "originalFile": "midnight_mantas",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/midnight_mantas.webp"
+  },
+  {
+    "id": "mini_goku",
+    "name": "Mini Goku",
+    "assetUrl": "/assets/discord-nameplates/mini_goku.webm",
+    "originalFile": "mini_goku",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/mini_goku.webp"
+  },
+  {
+    "id": "mini_true_love",
+    "name": "Mini True Love",
+    "assetUrl": "/assets/discord-nameplates/mini_true_love.webm",
+    "originalFile": "mini_true_love",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/mini_true_love.webp"
+  },
+  {
+    "id": "mini_vegeta",
+    "name": "Mini Vegeta",
+    "assetUrl": "/assets/discord-nameplates/mini_vegeta.webm",
+    "originalFile": "mini_vegeta",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/mini_vegeta.webp"
+  },
+  {
+    "id": "mischief_meter",
+    "name": "Mischief Meter",
+    "assetUrl": "/assets/discord-nameplates/mischief_meter.webm",
+    "originalFile": "mischief_meter",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/mischief_meter.webp"
+  },
+  {
+    "id": "moon_bloom",
+    "name": "Moon Bloom",
+    "assetUrl": "/assets/discord-nameplates/moon_bloom.webm",
+    "originalFile": "moon_bloom",
+    "category": "nature_elements",
+    "categoryLabel": "Nature & Elements",
+    "posterUrl": "/assets/discord-nameplates/posters/moon_bloom.webp"
+  },
+  {
+    "id": "moon_essence",
+    "name": "Moon Essence",
+    "assetUrl": "/assets/discord-nameplates/moon_essence.webm",
+    "originalFile": "moon_essence",
+    "category": "nature_elements",
+    "categoryLabel": "Nature & Elements",
+    "posterUrl": "/assets/discord-nameplates/posters/moon_essence.webp"
+  },
+  {
+    "id": "moonlit_charm",
+    "name": "Moonlit Charm",
+    "assetUrl": "/assets/discord-nameplates/moonlit_charm.webm",
+    "originalFile": "moonlit_charm",
+    "category": "nature_elements",
+    "categoryLabel": "Nature & Elements",
+    "posterUrl": "/assets/discord-nameplates/posters/moonlit_charm.webp"
+  },
+  {
+    "id": "morocco",
+    "name": "Morocco",
+    "assetUrl": "/assets/discord-nameplates/morocco.webm",
+    "originalFile": "morocco",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/morocco.webp"
+  },
+  {
+    "id": "netherlands",
+    "name": "Netherlands",
+    "assetUrl": "/assets/discord-nameplates/netherlands.webm",
+    "originalFile": "netherlands",
+    "category": "countries",
+    "categoryLabel": "Flags & Nations",
+    "posterUrl": "/assets/discord-nameplates/posters/netherlands.webp"
+  },
+  {
+    "id": "nevermore",
+    "name": "Nevermore",
+    "assetUrl": "/assets/discord-nameplates/nevermore.webm",
+    "originalFile": "nevermore",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/nevermore.webp"
+  },
+  {
+    "id": "new_zealand",
+    "name": "New Zealand",
+    "assetUrl": "/assets/discord-nameplates/new_zealand.webm",
+    "originalFile": "new_zealand",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/new_zealand.webp"
+  },
+  {
+    "id": "north_east_europe",
+    "name": "North And East Europe",
+    "assetUrl": "/assets/discord-nameplates/north_east_europe.webm",
+    "originalFile": "north_&_east_europe",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/north_east_europe.webp"
+  },
+  {
+    "id": "north_africa",
+    "name": "North Africa",
+    "assetUrl": "/assets/discord-nameplates/north_africa.webm",
+    "originalFile": "north_africa",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/north_africa.webp"
+  },
+  {
+    "id": "north_america",
+    "name": "North America",
+    "assetUrl": "/assets/discord-nameplates/north_america.webm",
+    "originalFile": "north_america",
+    "category": "countries",
+    "categoryLabel": "Flags & Nations",
+    "posterUrl": "/assets/discord-nameplates/posters/north_america.webp"
+  },
+  {
+    "id": "norway",
+    "name": "Norway",
+    "assetUrl": "/assets/discord-nameplates/norway.webm",
+    "originalFile": "norway",
+    "category": "countries",
+    "categoryLabel": "Flags & Nations",
+    "posterUrl": "/assets/discord-nameplates/posters/norway.webp"
+  },
+  {
+    "id": "oasis",
+    "name": "Oasis",
+    "assetUrl": "/assets/discord-nameplates/oasis.webm",
+    "originalFile": "oasis",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/oasis.webp"
+  },
+  {
+    "id": "owlbear_cub",
+    "name": "Owlbear Cub",
+    "assetUrl": "/assets/discord-nameplates/owlbear_cub.webm",
+    "originalFile": "owlbear_cub",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/owlbear_cub.webp"
+  },
+  {
+    "id": "panama",
+    "name": "Panama",
+    "assetUrl": "/assets/discord-nameplates/panama.webm",
+    "originalFile": "panama",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/panama.webp"
+  },
+  {
+    "id": "pandoran_seas_ilu",
+    "name": "Pandoran Seas (Ilu)",
+    "assetUrl": "/assets/discord-nameplates/pandoran_seas_ilu.webm",
+    "originalFile": "pandoran_seas_(ilu)",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/pandoran_seas_ilu.webp"
+  },
+  {
+    "id": "pandoran_seas_squid",
+    "name": "Pandoran Seas (Squid)",
+    "assetUrl": "/assets/discord-nameplates/pandoran_seas_squid.webm",
+    "originalFile": "pandoran_seas_(squid)",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/pandoran_seas_squid.webp"
+  },
+  {
+    "id": "paraguay",
+    "name": "Paraguay",
+    "assetUrl": "/assets/discord-nameplates/paraguay.webm",
+    "originalFile": "paraguay",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/paraguay.webp"
+  },
+  {
+    "id": "petal_bloom",
+    "name": "Petal Bloom",
+    "assetUrl": "/assets/discord-nameplates/petal_bloom.webm",
+    "originalFile": "petal_bloom",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/petal_bloom.webp"
+  },
+  {
+    "id": "pisces",
+    "name": "Pisces",
+    "assetUrl": "/assets/discord-nameplates/pisces.webm",
+    "originalFile": "pisces",
+    "category": "zodiac",
+    "categoryLabel": "Zodiac & Stars",
+    "posterUrl": "/assets/discord-nameplates/posters/pisces.webp"
+  },
+  {
+    "id": "pitter_patter",
+    "name": "Pitter Patter",
+    "assetUrl": "/assets/discord-nameplates/pitter_patter.webm",
+    "originalFile": "pitter_patter",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/pitter_patter.webp"
+  },
+  {
+    "id": "pixi_dust",
+    "name": "Pixi Dust",
+    "assetUrl": "/assets/discord-nameplates/pixi_dust.webm",
+    "originalFile": "pixi_dust",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/pixi_dust.webp"
+  },
+  {
+    "id": "planet_rings",
+    "name": "Planet Rings",
+    "assetUrl": "/assets/discord-nameplates/planet_rings.webm",
+    "originalFile": "planet_rings",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/planet_rings.webp"
+  },
+  {
+    "id": "pluto_playful_friend",
+    "name": "Pluto Playful Friend",
+    "assetUrl": "/assets/discord-nameplates/pluto_playful_friend.webm",
+    "originalFile": "pluto_playful_friend",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/pluto_playful_friend.webp"
+  },
+  {
+    "id": "pochacco",
+    "name": "Pochacco",
+    "assetUrl": "/assets/discord-nameplates/pochacco.webm",
+    "originalFile": "pochacco",
+    "category": "cute_anime",
+    "categoryLabel": "Cute & Anime",
+    "posterUrl": "/assets/discord-nameplates/posters/pochacco.webp"
+  },
+  {
+    "id": "pompompurin",
+    "name": "Pompompurin",
+    "assetUrl": "/assets/discord-nameplates/pompompurin.webm",
+    "originalFile": "pompompurin",
+    "category": "cute_anime",
+    "categoryLabel": "Cute & Anime",
+    "posterUrl": "/assets/discord-nameplates/posters/pompompurin.webp"
+  },
+  {
+    "id": "portugal",
+    "name": "Portugal",
+    "assetUrl": "/assets/discord-nameplates/portugal.webm",
+    "originalFile": "portugal",
+    "category": "countries",
+    "categoryLabel": "Flags & Nations",
+    "posterUrl": "/assets/discord-nameplates/posters/portugal.webp"
+  },
+  {
+    "id": "qatar",
+    "name": "Qatar",
+    "assetUrl": "/assets/discord-nameplates/qatar.webm",
+    "originalFile": "qatar",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/qatar.webp"
+  },
+  {
+    "id": "red_dragon",
+    "name": "Red Dragon",
+    "assetUrl": "/assets/discord-nameplates/red_dragon.webm",
+    "originalFile": "red_dragon",
+    "category": "fantasy_magic",
+    "categoryLabel": "Fantasy & Magic",
+    "posterUrl": "/assets/discord-nameplates/posters/red_dragon.webp"
+  },
+  {
+    "id": "red_mana",
+    "name": "Red Mana",
+    "assetUrl": "/assets/discord-nameplates/red_mana.webm",
+    "originalFile": "red_mana",
+    "category": "gaming_cyber",
+    "categoryLabel": "Gaming & Cyber",
+    "posterUrl": "/assets/discord-nameplates/posters/red_mana.webp"
+  },
+  {
+    "id": "ripper_awakens",
+    "name": "Ripper Awakens",
+    "assetUrl": "/assets/discord-nameplates/ripper_awakens.webm",
+    "originalFile": "ripper_awakens",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/ripper_awakens.webp"
+  },
+  {
+    "id": "roly_roly_blue",
+    "name": "Roly Roly (Blue)",
+    "assetUrl": "/assets/discord-nameplates/roly_roly_blue.webm",
+    "originalFile": "roly_roly_(blue)",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/roly_roly_blue.webp"
+  },
+  {
+    "id": "roly_roly_orange",
+    "name": "Roly Roly (Orange)",
+    "assetUrl": "/assets/discord-nameplates/roly_roly_orange.webm",
+    "originalFile": "roly_roly_(orange)",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/roly_roly_orange.webp"
+  },
+  {
+    "id": "roly_roly_pink",
+    "name": "Roly Roly (Pink)",
+    "assetUrl": "/assets/discord-nameplates/roly_roly_pink.webm",
+    "originalFile": "roly_roly_(pink)",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/roly_roly_pink.webp"
+  },
+  {
+    "id": "ryomen_sukuna",
+    "name": "Ryomen Sukuna",
+    "assetUrl": "/assets/discord-nameplates/ryomen_sukuna.webm",
+    "originalFile": "ryomen_sukuna",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/ryomen_sukuna.webp"
+  },
+  {
+    "id": "sagittarius",
+    "name": "Sagittarius",
+    "assetUrl": "/assets/discord-nameplates/sagittarius.webm",
+    "originalFile": "sagittarius",
+    "category": "zodiac",
+    "categoryLabel": "Zodiac & Stars",
+    "posterUrl": "/assets/discord-nameplates/posters/sagittarius.webp"
+  },
+  {
+    "id": "satoru_gojo",
+    "name": "Satoru Gojo",
+    "assetUrl": "/assets/discord-nameplates/satoru_gojo.webm",
+    "originalFile": "satoru_gojo",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/satoru_gojo.webp"
+  },
+  {
+    "id": "saudi_arabia",
+    "name": "Saudi Arabia",
+    "assetUrl": "/assets/discord-nameplates/saudi_arabia.webm",
+    "originalFile": "saudi_arabia",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/saudi_arabia.webp"
+  },
+  {
+    "id": "scorpio",
+    "name": "Scorpio",
+    "assetUrl": "/assets/discord-nameplates/scorpio.webm",
+    "originalFile": "scorpio",
+    "category": "zodiac",
+    "categoryLabel": "Zodiac & Stars",
+    "posterUrl": "/assets/discord-nameplates/posters/scorpio.webp"
+  },
+  {
+    "id": "scotland",
+    "name": "Scotland",
+    "assetUrl": "/assets/discord-nameplates/scotland.webm",
+    "originalFile": "scotland",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/scotland.webp"
+  },
+  {
+    "id": "secrect_agent",
+    "name": "Secrect Agent",
+    "assetUrl": "/assets/discord-nameplates/secrect_agent.webm",
+    "originalFile": "secrect_agent",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/secrect_agent.webp"
+  },
+  {
+    "id": "senegal",
+    "name": "Senegal",
+    "assetUrl": "/assets/discord-nameplates/senegal.webm",
+    "originalFile": "senegal",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/senegal.webp"
+  },
+  {
+    "id": "shattered_veil",
+    "name": "Shattered Veil",
+    "assetUrl": "/assets/discord-nameplates/shattered_veil.webm",
+    "originalFile": "shattered_veil",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/shattered_veil.webp"
+  },
+  {
+    "id": "skibidi_toilet",
+    "name": "Skibidi Toilet",
+    "assetUrl": "/assets/discord-nameplates/skibidi_toilet.webm",
+    "originalFile": "skibidi_toilet",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/skibidi_toilet.webp"
+  },
+  {
+    "id": "south_africa",
+    "name": "South Africa",
+    "assetUrl": "/assets/discord-nameplates/south_africa.webm",
+    "originalFile": "south_africa",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/south_africa.webp"
+  },
+  {
+    "id": "south_america",
+    "name": "South America",
+    "assetUrl": "/assets/discord-nameplates/south_america.webm",
+    "originalFile": "south_america",
+    "category": "countries",
+    "categoryLabel": "Flags & Nations",
+    "posterUrl": "/assets/discord-nameplates/posters/south_america.webp"
+  },
+  {
+    "id": "south_korea",
+    "name": "South Korea",
+    "assetUrl": "/assets/discord-nameplates/south_korea.webm",
+    "originalFile": "south_korea",
+    "category": "countries",
+    "categoryLabel": "Flags & Nations",
+    "posterUrl": "/assets/discord-nameplates/posters/south_korea.webp"
+  },
+  {
+    "id": "spain",
+    "name": "Spain",
+    "assetUrl": "/assets/discord-nameplates/spain.webm",
+    "originalFile": "spain",
+    "category": "countries",
+    "categoryLabel": "Flags & Nations",
+    "posterUrl": "/assets/discord-nameplates/posters/spain.webp"
+  },
+  {
+    "id": "spider-man_logo",
+    "name": "Spider-Man (Logo)",
+    "assetUrl": "/assets/discord-nameplates/spider-man_logo.webm",
+    "originalFile": "spider-man_(logo)",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/spider-man_logo.webp"
+  },
+  {
+    "id": "spider-man_no_logo",
+    "name": "Spider-Man (No Logo)",
+    "assetUrl": "/assets/discord-nameplates/spider-man_no_logo.webm",
+    "originalFile": "spider-man_(no_logo)",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/spider-man_no_logo.webp"
+  },
+  {
+    "id": "spider-man_vs_venom",
+    "name": "Spider-Man Vs Venom",
+    "assetUrl": "/assets/discord-nameplates/spider-man_vs_venom.webm",
+    "originalFile": "spider-man_vs_venom",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/spider-man_vs_venom.webp"
+  },
+  {
+    "id": "spirit_blossom_petrals",
+    "name": "Spirit Blossom Petrals",
+    "assetUrl": "/assets/discord-nameplates/spirit_blossom_petrals.webm",
+    "originalFile": "spirit_blossom_petrals",
+    "category": "nature_elements",
+    "categoryLabel": "Nature & Elements",
+    "posterUrl": "/assets/discord-nameplates/posters/spirit_blossom_petrals.webp"
+  },
+  {
+    "id": "spirit_blossom_springs",
+    "name": "Spirit Blossom Springs",
+    "assetUrl": "/assets/discord-nameplates/spirit_blossom_springs.webm",
+    "originalFile": "spirit_blossom_springs",
+    "category": "nature_elements",
+    "categoryLabel": "Nature & Elements",
+    "posterUrl": "/assets/discord-nameplates/posters/spirit_blossom_springs.webp"
+  },
+  {
+    "id": "spirit_moon",
+    "name": "Spirit Moon",
+    "assetUrl": "/assets/discord-nameplates/spirit_moon.webm",
+    "originalFile": "spirit_moon",
+    "category": "nature_elements",
+    "categoryLabel": "Nature & Elements",
+    "posterUrl": "/assets/discord-nameplates/posters/spirit_moon.webp"
+  },
+  {
+    "id": "spirit_of_spring",
+    "name": "Spirit Of Spring",
+    "assetUrl": "/assets/discord-nameplates/spirit_of_spring.webm",
+    "originalFile": "spirit_of_spring",
+    "category": "nature_elements",
+    "categoryLabel": "Nature & Elements",
+    "posterUrl": "/assets/discord-nameplates/posters/spirit_of_spring.webp"
+  },
+  {
+    "id": "spray_doodles",
+    "name": "Spray Doodles",
+    "assetUrl": "/assets/discord-nameplates/spray_doodles.webm",
+    "originalFile": "spray_doodles",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/spray_doodles.webp"
+  },
+  {
+    "id": "sproutling",
+    "name": "Sproutling",
+    "assetUrl": "/assets/discord-nameplates/sproutling.webm",
+    "originalFile": "sproutling",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/sproutling.webp"
+  },
+  {
+    "id": "squad_wipe",
+    "name": "Squad Wipe",
+    "assetUrl": "/assets/discord-nameplates/squad_wipe.webm",
+    "originalFile": "squad_wipe",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/squad_wipe.webp"
+  },
+  {
+    "id": "star_drift",
+    "name": "Star Drift",
+    "assetUrl": "/assets/discord-nameplates/star_drift.webm",
+    "originalFile": "star_drift",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/star_drift.webp"
+  },
+  {
+    "id": "star_struck",
+    "name": "Star Struck",
+    "assetUrl": "/assets/discord-nameplates/star_struck.webm",
+    "originalFile": "star_struck",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/star_struck.webp"
+  },
+  {
+    "id": "starfall_tides",
+    "name": "Starfall Tides",
+    "assetUrl": "/assets/discord-nameplates/starfall_tides.webm",
+    "originalFile": "starfall_tides",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/starfall_tides.webp"
+  },
+  {
+    "id": "starfall_tides_nightshade",
+    "name": "Starfall Tides (Nightshade)",
+    "assetUrl": "/assets/discord-nameplates/starfall_tides_nightshade.webm",
+    "originalFile": "starfall_tides_(Nightshade)",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/starfall_tides_nightshade.webp"
+  },
+  {
+    "id": "starfall_tides_rose",
+    "name": "Starfall Tides (Rose)",
+    "assetUrl": "/assets/discord-nameplates/starfall_tides_rose.webm",
+    "originalFile": "starfall_tides_(rose)",
+    "category": "nature_elements",
+    "categoryLabel": "Nature & Elements",
+    "posterUrl": "/assets/discord-nameplates/posters/starfall_tides_rose.webp"
+  },
+  {
+    "id": "starfall_tides_void",
+    "name": "Starfall Tides (Void)",
+    "assetUrl": "/assets/discord-nameplates/starfall_tides_void.webm",
+    "originalFile": "starfall_tides_(void)",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/starfall_tides_void.webp"
+  },
+  {
+    "id": "starlight_whales",
+    "name": "Starlight Whales",
+    "assetUrl": "/assets/discord-nameplates/starlight_whales.webm",
+    "originalFile": "starlight_whales",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/starlight_whales.webp"
+  },
+  {
+    "id": "sub_saharan_africa",
+    "name": "Sub Saharan Africa",
+    "assetUrl": "/assets/discord-nameplates/sub_saharan_africa.webm",
+    "originalFile": "sub_saharan_africa",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/sub_saharan_africa.webp"
+  },
+  {
+    "id": "sun_and_moon",
+    "name": "Sun And Moon",
+    "assetUrl": "/assets/discord-nameplates/sun_and_moon.webm",
+    "originalFile": "sun_and_moon",
+    "category": "nature_elements",
+    "categoryLabel": "Nature & Elements",
+    "posterUrl": "/assets/discord-nameplates/posters/sun_and_moon.webp"
+  },
+  {
+    "id": "sunlit_radiance",
+    "name": "Sunlit Radiance",
+    "assetUrl": "/assets/discord-nameplates/sunlit_radiance.webm",
+    "originalFile": "sunlit_radiance",
+    "category": "nature_elements",
+    "categoryLabel": "Nature & Elements",
+    "posterUrl": "/assets/discord-nameplates/posters/sunlit_radiance.webp"
+  },
+  {
+    "id": "sweden",
+    "name": "Sweden",
+    "assetUrl": "/assets/discord-nameplates/sweden.webm",
+    "originalFile": "sweden",
+    "category": "countries",
+    "categoryLabel": "Flags & Nations",
+    "posterUrl": "/assets/discord-nameplates/posters/sweden.webp"
+  },
+  {
+    "id": "sweetheart_charm",
+    "name": "Sweetheart Charm",
+    "assetUrl": "/assets/discord-nameplates/sweetheart_charm.webm",
+    "originalFile": "sweetheart_charm",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/sweetheart_charm.webp"
+  },
+  {
+    "id": "switzerland",
+    "name": "Switzerland",
+    "assetUrl": "/assets/discord-nameplates/switzerland.webm",
+    "originalFile": "switzerland",
+    "category": "countries",
+    "categoryLabel": "Flags & Nations",
+    "posterUrl": "/assets/discord-nameplates/posters/switzerland.webp"
+  },
+  {
+    "id": "sword_of_legend",
+    "name": "Sword Of Legend",
+    "assetUrl": "/assets/discord-nameplates/sword_of_legend.webm",
+    "originalFile": "sword_of_legend",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/sword_of_legend.webp"
+  },
+  {
+    "id": "taurus",
+    "name": "Taurus",
+    "assetUrl": "/assets/discord-nameplates/taurus.webm",
+    "originalFile": "taurus",
+    "category": "zodiac",
+    "categoryLabel": "Zodiac & Stars",
+    "posterUrl": "/assets/discord-nameplates/posters/taurus.webp"
+  },
+  {
+    "id": "the_clawww",
+    "name": "The Clawww",
+    "assetUrl": "/assets/discord-nameplates/the_clawww.webm",
+    "originalFile": "the_clawww",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/the_clawww.webp"
+  },
+  {
+    "id": "the_grid_fireworks",
+    "name": "The Grid Fireworks",
+    "assetUrl": "/assets/discord-nameplates/the_grid_fireworks.webm",
+    "originalFile": "the_grid_fireworks",
+    "category": "nature_elements",
+    "categoryLabel": "Nature & Elements",
+    "posterUrl": "/assets/discord-nameplates/posters/the_grid_fireworks.webp"
+  },
+  {
+    "id": "the_same_duck",
+    "name": "The Same Duck",
+    "assetUrl": "/assets/discord-nameplates/the_same_duck.webm",
+    "originalFile": "the_same_duck",
+    "category": "cute_anime",
+    "categoryLabel": "Cute & Anime",
+    "posterUrl": "/assets/discord-nameplates/posters/the_same_duck.webp"
+  },
+  {
+    "id": "toasty",
+    "name": "Toasty",
+    "assetUrl": "/assets/discord-nameplates/toasty.webm",
+    "originalFile": "toasty",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/toasty.webp"
+  },
+  {
+    "id": "touch_grass",
+    "name": "Touch Grass",
+    "assetUrl": "/assets/discord-nameplates/touch_grass.webm",
+    "originalFile": "touch_grass",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/touch_grass.webp"
+  },
+  {
+    "id": "tower_s_strike",
+    "name": "Tower'S Strike",
+    "assetUrl": "/assets/discord-nameplates/tower_s_strike.webm",
+    "originalFile": "tower's_strike",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/tower_s_strike.webp"
+  },
+  {
+    "id": "tunisia",
+    "name": "Tunisia",
+    "assetUrl": "/assets/discord-nameplates/tunisia.webm",
+    "originalFile": "tunisia",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/tunisia.webp"
+  },
+  {
+    "id": "turkey",
+    "name": "Turkey",
+    "assetUrl": "/assets/discord-nameplates/turkey.webm",
+    "originalFile": "turkey",
+    "category": "countries",
+    "categoryLabel": "Flags & Nations",
+    "posterUrl": "/assets/discord-nameplates/posters/turkey.webp"
+  },
+  {
+    "id": "tv_woman",
+    "name": "Tv Woman",
+    "assetUrl": "/assets/discord-nameplates/tv_woman.webm",
+    "originalFile": "tv_woman",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/tv_woman.webp"
+  },
+  {
+    "id": "twilight",
+    "name": "Twilight",
+    "assetUrl": "/assets/discord-nameplates/twilight.webm",
+    "originalFile": "twilight",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/twilight.webp"
+  },
+  {
+    "id": "twilight_dusk",
+    "name": "Twilight (Dusk)",
+    "assetUrl": "/assets/discord-nameplates/twilight_dusk.webm",
+    "originalFile": "twilight_(dusk)",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/twilight_dusk.webp"
+  },
+  {
+    "id": "twilight_fuchsia",
+    "name": "Twilight (Fuchsia)",
+    "assetUrl": "/assets/discord-nameplates/twilight_fuchsia.webm",
+    "originalFile": "twilight_(fuchsia)",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/twilight_fuchsia.webp"
+  },
+  {
+    "id": "under_the_sea",
+    "name": "Under The Sea",
+    "assetUrl": "/assets/discord-nameplates/under_the_sea.webm",
+    "originalFile": "under_the_sea",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/under_the_sea.webp"
+  },
+  {
+    "id": "united_states",
+    "name": "United States",
+    "assetUrl": "/assets/discord-nameplates/united_states.webm",
+    "originalFile": "united_states",
+    "category": "countries",
+    "categoryLabel": "Flags & Nations",
+    "posterUrl": "/assets/discord-nameplates/posters/united_states.webp"
+  },
+  {
+    "id": "uruguay",
+    "name": "Uruguay",
+    "assetUrl": "/assets/discord-nameplates/uruguay.webm",
+    "originalFile": "uruguay",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/uruguay.webp"
+  },
+  {
+    "id": "uzbekistan",
+    "name": "Uzbekistan",
+    "assetUrl": "/assets/discord-nameplates/uzbekistan.webm",
+    "originalFile": "uzbekistan",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/uzbekistan.webp"
+  },
+  {
+    "id": "vault",
+    "name": "Vault",
+    "assetUrl": "/assets/discord-nameplates/vault.webm",
+    "originalFile": "vault",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/vault.webp"
+  },
+  {
+    "id": "vengeance",
+    "name": "Vengeance",
+    "assetUrl": "/assets/discord-nameplates/vengeance.webm",
+    "originalFile": "vengeance",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/vengeance.webp"
+  },
+  {
+    "id": "venom_logo",
+    "name": "Venom (Logo)",
+    "assetUrl": "/assets/discord-nameplates/venom_logo.webm",
+    "originalFile": "venom_(logo)",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/venom_logo.webp"
+  },
+  {
+    "id": "venom_no_logo",
+    "name": "Venom (No Logo)",
+    "assetUrl": "/assets/discord-nameplates/venom_no_logo.webm",
+    "originalFile": "venom_(no_logo)",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/venom_no_logo.webp"
+  },
+  {
+    "id": "virgo",
+    "name": "Virgo",
+    "assetUrl": "/assets/discord-nameplates/virgo.webm",
+    "originalFile": "virgo",
+    "category": "zodiac",
+    "categoryLabel": "Zodiac & Stars",
+    "posterUrl": "/assets/discord-nameplates/posters/virgo.webp"
+  },
+  {
+    "id": "western_europe",
+    "name": "Western Europe",
+    "assetUrl": "/assets/discord-nameplates/western_europe.webm",
+    "originalFile": "western_europe",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/western_europe.webp"
+  },
+  {
+    "id": "white_mana",
+    "name": "White Mana",
+    "assetUrl": "/assets/discord-nameplates/white_mana.webm",
+    "originalFile": "white_mana",
+    "category": "gaming_cyber",
+    "categoryLabel": "Gaming & Cyber",
+    "posterUrl": "/assets/discord-nameplates/posters/white_mana.webp"
+  },
+  {
+    "id": "woodsprite",
+    "name": "Woodsprite",
+    "assetUrl": "/assets/discord-nameplates/woodsprite.webm",
+    "originalFile": "woodsprite",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/woodsprite.webp"
+  },
+  {
+    "id": "woody_s_badge",
+    "name": "Woody'S Badge",
+    "assetUrl": "/assets/discord-nameplates/woody_s_badge.webm",
+    "originalFile": "woody's_badge",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/woody_s_badge.webp"
+  },
+  {
+    "id": "yoda",
+    "name": "Yoda",
+    "assetUrl": "/assets/discord-nameplates/yoda.webm",
+    "originalFile": "yoda",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/yoda.webp"
+  },
+  {
+    "id": "yuji_itadori",
+    "name": "Yuji Itadori",
+    "assetUrl": "/assets/discord-nameplates/yuji_itadori.webm",
+    "originalFile": "yuji_itadori",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/yuji_itadori.webp"
+  },
+  {
+    "id": "yunara_s_aion_er_na",
+    "name": "Yunara'S Aion Er'Na",
+    "assetUrl": "/assets/discord-nameplates/yunara_s_aion_er_na.webm",
+    "originalFile": "yunara's_aion_er'na",
+    "category": "special",
+    "categoryLabel": "Special & Discord Shop",
+    "posterUrl": "/assets/discord-nameplates/posters/yunara_s_aion_er_na.webp"
+  }
+]

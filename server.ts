@@ -1,89 +1,70 @@
 import path from 'path';
 import { fileURLToPath } from 'url';
-import express, { type NextFunction, type Request, type Response } from 'express';
+import express from 'express';
 import { createServer as createViteServer } from 'vite';
 import {
   extractClientIp,
   isOwnerDecodedToken,
   requireOwnerAuth,
   requireVerifiedAuth,
-  verifyBearerToken,
   type AuthedRequest,
 } from './server/auth';
-import { clearApiCache } from './server/cache';
+import { createComicRouter } from './server/comic-routes';
 import {
   addBannedEmail,
   addBannedIp,
-  getActiveSourceConfig,
   getBansList,
   isEmailBanned,
   isIpBanned,
   removeBannedEmail,
   removeBannedIp,
-  setActiveSourceConfig,
   syncBansSnapshot,
-  validateExternalApiUrl,
 } from './server/config-store';
-import {
-  getGatewayHealth,
-  getUnifiedCatalog,
-  getUnifiedChapterPages,
-  getUnifiedComicDetail,
-  searchUnifiedComics,
-  streamProxiedImage,
-} from './server/gateway';
-import type { ComicType, ProviderSelection } from './server/types';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const ALLOWED_PROVIDERS = new Set<ProviderSelection>([
-  'auto',
-  'komiku',
-  'mangadex',
-  'shinigami',
-  'aquareader',
-  'custom',
-]);
-const ALLOWED_TYPES = new Set<ComicType | 'all'>(['all', 'manga', 'manhwa', 'manhua']);
-const ALLOWED_SORTS = new Set(['popular', 'latest', 'colored']);
-
-function parseType(raw: unknown): ComicType | 'all' {
-  const val = String(raw || 'all').toLowerCase() as ComicType | 'all';
-  return ALLOWED_TYPES.has(val) ? val : 'all';
+function resolveCliFlag(flag: string): string | undefined {
+  const args = process.argv.slice(2);
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+    if (arg === flag && args[i + 1]) {
+      return args[i + 1];
+    }
+    if (arg.startsWith(`${flag}=`)) {
+      return arg.slice(flag.length + 1);
+    }
+  }
+  return undefined;
 }
 
-function parseSort(raw: unknown): 'popular' | 'latest' | 'colored' {
-  const val = String(raw || 'popular').toLowerCase();
-  return ALLOWED_SORTS.has(val) ? (val as 'popular' | 'latest' | 'colored') : 'popular';
-}
-
-async function banGuardMiddleware(req: Request, res: Response, next: NextFunction) {
-  const ip = extractClientIp(req);
-  if (isIpBanned(ip)) {
-    return res.status(403).json({
-      banned: true,
-      reason: 'Alamat IP Anda diblokir oleh pengelola aplikasi.',
-    });
-  }
-  const decoded = await verifyBearerToken(req.headers.authorization);
-  if (decoded?.email && isEmailBanned(decoded.email)) {
-    return res.status(403).json({
-      banned: true,
-      reason: 'Akun email Anda diblokir oleh pengelola aplikasi.',
-    });
-  }
-  return next();
+function resolveListenTarget(): { port: number; host: string } {
+  const cliPort = Number(resolveCliFlag('--port'));
+  const envPort = Number(process.env.PORT);
+  const port =
+    Number.isInteger(cliPort) && cliPort > 0
+      ? cliPort
+      : Number.isInteger(envPort) && envPort > 0
+        ? envPort
+        : 3000;
+  const host = resolveCliFlag('--host') || process.env.HOST || '0.0.0.0';
+  return { port, host };
 }
 
 async function startServer() {
   const app = express();
-  const port = Number(process.env.PORT) || 3000;
+  const { port, host } = resolveListenTarget();
 
+  app.disable('x-powered-by');
   app.set('trust proxy', 1);
-  app.use(express.json({ limit: '1mb' }));
+  app.use(express.json({ limit: '512kb' }));
 
-  // Minimal health check (never leaks scraper/provider details publicly)
+  app.use((_req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    next();
+  });
+
   app.get('/api/health', (_req, res) => {
     res.json({
       status: 'ok',
@@ -119,128 +100,13 @@ async function startServer() {
     });
   });
 
-  // Public/Reader Catalog APIs (locked to server global source config, protected by banGuardMiddleware)
-  app.get('/api/comics', banGuardMiddleware, async (req, res) => {
-    try {
-      const sort = parseSort(req.query.sort);
-      const type = parseType(req.query.type);
-      const page = Math.max(1, Math.min(50, parseInt(String(req.query.page || '1'), 10) || 1));
-
-      const data = await getUnifiedCatalog({ sort, type, page });
-      res.json(data);
-    } catch (err: any) {
-      res.status(502).json({
-        error: 'Gagal mengambil katalog komik.',
-        detail: err?.message || 'Upstream unavailable',
-      });
-    }
-  });
-
-  app.get('/api/search', banGuardMiddleware, async (req, res) => {
-    try {
-      const q = String(req.query.q || '').trim().slice(0, 120);
-      if (!q) {
-        return res.status(400).json({ error: 'Kata kunci pencarian wajib diisi.' });
-      }
-      const type = parseType(req.query.type);
-      const data = await searchUnifiedComics({ q, type });
-      res.json(data);
-    } catch (err: any) {
-      res.status(502).json({
-        error: 'Gagal mencari komik.',
-        detail: err?.message || 'Search failed',
-      });
-    }
-  });
-
-  app.get('/api/comics/:id', banGuardMiddleware, async (req, res) => {
-    try {
-      const id = String(req.params.id || '').trim().slice(0, 180);
-      if (!id) {
-        return res.status(400).json({ error: 'ID komik tidak valid.' });
-      }
-      const merge = req.query.merge !== 'false';
-      const detail = await getUnifiedComicDetail(id, merge);
-      res.json(detail);
-    } catch (err: any) {
-      res.status(404).json({
-        error: 'Detail komik tidak ditemukan.',
-        detail: err?.message || 'Not found',
-      });
-    }
-  });
-
-  app.get('/api/chapters/:id', banGuardMiddleware, async (req, res) => {
-    try {
-      const id = String(req.params.id || '').trim().slice(0, 200);
-      if (!id) {
-        return res.status(400).json({ error: 'ID chapter tidak valid.' });
-      }
-      const chapter = await getUnifiedChapterPages(id);
-      res.json(chapter);
-    } catch (err: any) {
-      res.status(502).json({
-        error: 'Gagal memuat halaman chapter.',
-        detail: err?.message || 'Chapter fetch failed',
-      });
-    }
-  });
-
-  app.get('/api/image-proxy', async (req, res) => {
-    try {
-      const url = String(req.query.url || '').trim();
-      const provider = String(req.query.provider || 'komiku').trim();
-      if (!url) {
-        return res.status(400).json({ error: 'Parameter url wajib diisi.' });
-      }
-      const { contentType, buffer } = await streamProxiedImage(url, provider);
-      res.setHeader('Content-Type', contentType);
-      res.setHeader('Cache-Control', 'public, max-age=86400');
-      res.send(buffer);
-    } catch (err: any) {
-      res.status(502).json({
-        error: 'Gagal memuat gambar melalui proxy.',
-        detail: err?.message || 'Image fetch failed',
-      });
-    }
-  });
+  // JST Readers Comic Engine & Resilient Image Proxy (/api/comic/*)
+  app.use('/api/comic', createComicRouter());
 
   // ==================== STRICT OWNER-ONLY ADMIN ENDPOINTS ====================
   app.get('/api/admin/overview', requireOwnerAuth, (_req: AuthedRequest, res) => {
     res.json({
-      providers: getGatewayHealth(),
-      sourceConfig: getActiveSourceConfig(),
       bans: getBansList(),
-    });
-  });
-
-  app.post('/api/admin/source', requireOwnerAuth, (req: AuthedRequest, res) => {
-    const activeProvider = String(req.body?.activeProvider || 'auto').toLowerCase() as ProviderSelection;
-    const customApiUrl = String(req.body?.customApiUrl || '').trim();
-
-    if (!ALLOWED_PROVIDERS.has(activeProvider)) {
-      return res.status(400).json({ error: 'Jenis sumber API tidak valid.' });
-    }
-
-    let normalizedCustomUrl = customApiUrl;
-    if (activeProvider === 'custom') {
-      const validation = validateExternalApiUrl(customApiUrl);
-      if (!validation.valid) {
-        return res.status(400).json({ error: validation.error });
-      }
-      normalizedCustomUrl = validation.normalized;
-    }
-
-    const updated = setActiveSourceConfig(
-      activeProvider,
-      normalizedCustomUrl,
-      req.user?.email || 'owner'
-    );
-    clearApiCache();
-
-    return res.json({
-      ok: true,
-      sourceConfig: updated,
     });
   });
 
@@ -286,12 +152,36 @@ async function startServer() {
     return res.json({ ok: true, bans: getBansList() });
   });
 
+  app.use('/api', (_req, res) => {
+    res.status(404).json({ error: 'API endpoint not found' });
+  });
+
+  let viteInstance: Awaited<ReturnType<typeof createViteServer>> | null = null;
+
   if (process.env.NODE_ENV !== 'production') {
-    const vite = await createViteServer({
-      server: { middlewareMode: true },
+    const disableHmr = process.env.DISABLE_HMR === 'true';
+    const vitePromise = createViteServer({
+      server: {
+        middlewareMode: true,
+        ...(disableHmr ? { hmr: false, ws: false } : {}),
+      },
       appType: 'spa',
+    }).then((vite) => {
+      viteInstance = vite;
+      return vite;
     });
-    app.use(vite.middlewares);
+    vitePromise.catch((err) => {
+      console.error('Vite dev server initialization error:', err);
+    });
+
+    app.use(async (req, res, next) => {
+      try {
+        const vite = viteInstance ?? (await vitePromise);
+        return vite.middlewares(req, res, next);
+      } catch (err) {
+        return next(err);
+      }
+    });
   } else {
     const distPath = path.resolve(__dirname, 'dist');
     app.use(express.static(distPath));
@@ -300,13 +190,32 @@ async function startServer() {
     });
   }
 
-  const server = app.listen(port, '0.0.0.0', () => {
-    console.log(`JST Readers server listening on http://0.0.0.0:${port}`);
+  const server = app.listen(port, host, () => {
+    console.log(`JST Readers server listening on http://${host}:${port}`);
   });
 
-  server.on('error', (err) => {
+  server.on('error', (err: NodeJS.ErrnoException) => {
     console.error('HTTP server error:', err);
+    if (err.code === 'EADDRINUSE' || err.code === 'EACCES') {
+      process.exit(1);
+    }
   });
+
+  const shutdown = (signal: string) => {
+    server.close(async () => {
+      if (viteInstance) {
+        await viteInstance.close().catch(() => {});
+      }
+      process.exit(0);
+    });
+    setTimeout(() => {
+      console.error(`Forced exit after ${signal}`);
+      process.exit(0);
+    }, 3000).unref();
+  };
+
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
+  process.on('SIGINT', () => shutdown('SIGINT'));
 }
 
 process.on('unhandledRejection', (reason) => {

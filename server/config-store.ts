@@ -1,10 +1,7 @@
 import fs from 'fs';
-import net from 'net';
 import path from 'path';
-import type { AppSourceConfig, ProviderSelection } from './types';
 
-interface RuntimeState {
-  sourceConfig: AppSourceConfig;
+interface RuntimeBanState {
   bannedEmails: string[];
   bannedIps: string[];
 }
@@ -12,28 +9,18 @@ interface RuntimeState {
 const DATA_DIR = path.resolve(process.cwd(), 'server', 'data');
 const STATE_FILE = path.join(DATA_DIR, 'runtime-state.json');
 
-const DEFAULT_STATE: RuntimeState = {
-  sourceConfig: {
-    activeProvider: 'auto',
-    customApiUrl: '',
-    updatedAt: Date.now(),
-    updatedBy: 'system',
-  },
+const DEFAULT_STATE: RuntimeBanState = {
   bannedEmails: [],
   bannedIps: [],
 };
 
-let state: RuntimeState = loadStateFromDisk();
+let state: RuntimeBanState = loadStateFromDisk();
 
-function loadStateFromDisk(): RuntimeState {
+function loadStateFromDisk(): RuntimeBanState {
   try {
     if (fs.existsSync(STATE_FILE)) {
-      const raw = JSON.parse(fs.readFileSync(STATE_FILE, 'utf-8')) as Partial<RuntimeState>;
+      const raw = JSON.parse(fs.readFileSync(STATE_FILE, 'utf-8')) as Partial<RuntimeBanState>;
       return {
-        sourceConfig: {
-          ...DEFAULT_STATE.sourceConfig,
-          ...(raw.sourceConfig || {}),
-        },
         bannedEmails: Array.isArray(raw.bannedEmails)
           ? raw.bannedEmails.map((e) => String(e).toLowerCase().trim()).filter(Boolean)
           : [],
@@ -45,11 +32,7 @@ function loadStateFromDisk(): RuntimeState {
   } catch {
     // fallback to defaults
   }
-  return {
-    sourceConfig: { ...DEFAULT_STATE.sourceConfig },
-    bannedEmails: [],
-    bannedIps: [],
-  };
+  return { ...DEFAULT_STATE };
 }
 
 function persistState(): void {
@@ -57,82 +40,12 @@ function persistState(): void {
     if (!fs.existsSync(DATA_DIR)) {
       fs.mkdirSync(DATA_DIR, { recursive: true });
     }
-    fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2), 'utf-8');
+    const tmpFile = `${STATE_FILE}.tmp`;
+    fs.writeFileSync(tmpFile, JSON.stringify(state, null, 2), 'utf-8');
+    fs.renameSync(tmpFile, STATE_FILE);
   } catch (err) {
-    console.error('Failed to persist runtime state:', err);
+    console.error('Failed to persist runtime ban state:', err);
   }
-}
-
-export function isPrivateOrLoopbackHost(hostname: string): boolean {
-  const lower = hostname.toLowerCase();
-  if (
-    lower === 'localhost' ||
-    lower.endsWith('.localhost') ||
-    lower.endsWith('.local') ||
-    lower === '0.0.0.0' ||
-    lower === '::1'
-  ) {
-    return true;
-  }
-
-  if (net.isIPv4(lower)) {
-    const parts = lower.split('.').map(Number);
-    if (parts[0] === 10 || parts[0] === 127 || parts[0] === 0) return true;
-    if (parts[0] === 169 && parts[1] === 254) return true;
-    if (parts[0] === 172 && parts[1] >= 16 && parts[1] <= 31) return true;
-    if (parts[0] === 192 && parts[1] === 168) return true;
-  }
-
-  if (net.isIPv6(lower)) {
-    if (
-      lower === '::1' ||
-      lower.startsWith('fc') ||
-      lower.startsWith('fd') ||
-      lower.startsWith('fe80')
-    ) {
-      return true;
-    }
-  }
-
-  return false;
-}
-
-export function validateExternalApiUrl(rawUrl: string): { valid: boolean; normalized: string; error?: string } {
-  const trimmed = rawUrl.trim().replace(/\/+$/, '');
-  if (!trimmed) {
-    return { valid: false, normalized: '', error: 'URL API kustom wajib diisi.' };
-  }
-  try {
-    const parsed = new URL(trimmed);
-    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
-      return { valid: false, normalized: '', error: 'URL API harus menggunakan http atau https.' };
-    }
-    if (isPrivateOrLoopbackHost(parsed.hostname)) {
-      return { valid: false, normalized: '', error: 'Host privat/lokal tidak diizinkan demi keamanan.' };
-    }
-    return { valid: true, normalized: parsed.toString().replace(/\/+$/, '') };
-  } catch {
-    return { valid: false, normalized: '', error: 'Format URL API tidak valid.' };
-  }
-}
-
-export function getActiveSourceConfig(): AppSourceConfig {
-  return { ...state.sourceConfig };
-}
-
-export function setActiveSourceConfig(
-  activeProvider: ProviderSelection,
-  customApiUrl: string,
-  updatedBy: string
-): AppSourceConfig {
-  state.sourceConfig = {
-    activeProvider,
-    customApiUrl: customApiUrl.trim().replace(/\/+$/, ''),
-    updatedAt: Date.now(),
-    updatedBy,
-  };
-  persistState();
-  return getActiveSourceConfig();
 }
 
 export function isEmailBanned(email?: string | null): boolean {

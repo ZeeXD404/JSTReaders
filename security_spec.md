@@ -7,7 +7,7 @@
 4. `createdAt` / `addedAt` / `visitedAt` / `updatedAt` timestamps must match `request.time` (server timestamps only).
 5. `recentChapterIds` array in `ReadingHistory` is strictly bounded (`size() <= 200`) and type-checked.
 6. No shadow/unlisted fields are accepted on `create` or `update`.
-7. Owner-only administrative collections (`/visitorLogs`, `/bansByIp`, write access to `/appConfig`, write/list access to `/bansByEmail`) are strictly locked to `request.auth.token.email.lower() == 'zencrimson18@gmail.com' && request.auth.token.email_verified == true`.
+7. Owner-only administrative collections (`/visitorLogs`, `/bansByIp`, write access to `/appConfig`, write/list access to `/bansByEmail`) are strictly locked to `request.auth.token.email.lower() == 'zencrimson18@gmail.com' && request.auth.token.email_verified == true`. Global configuration fields (`activeProvider`, `customApiUrl`, `komikuRestApiUrl`, `roxyProxyUrl`, `roxyDirectMode`) can only be written by Owner and are readable only by verified non-banned users.
 8. Chapter comments (`/chapterComments`) require `email_verified == true`, reject banned emails (`!exists(/bansByEmail/...)`), enforce `authorId == request.auth.uid`, and bound `content` to `1..500` characters.
 
 ## 2. The "Dirty Dozen+" Payloads (Expected: PERMISSION_DENIED)
@@ -23,5 +23,5 @@
 10. **Unbounded Array Bomb**: Updating `ReadingHistory` with `recentChapterIds` having 201 elements.
 11. **Invalid Enum Injection**: Creating `LibraryEntry` with `category: "superadmin"` or `provider: "evil"`.
 12. **String Size Exhaustion**: Creating `LibraryEntry` with a 5,000-char `title`.
-13. **Non-Owner Admin Escalation**: Regular user reading `/visitorLogs` or `/bansByIp`, or writing `/appConfig/sourceSettings` or `/bansByEmail/victim@gmail.com`.
-14. **Banned Comment Injection**: Banned email user creating a document in `/chapterComments`.
+13. **Non-Owner Admin Escalation**: Regular user reading `/visitorLogs` or `/bansByIp`, or writing `/appConfig/sourceSettings` (including `roxyProxyUrl` or `komikuRestApiUrl`), or `/bansByEmail/victim@gmail.com`.
+14. **Banned Comment & Config Read Injection**: Banned email user creating a document in `/chapterComments` or reading `/appConfig/sourceSettings`.

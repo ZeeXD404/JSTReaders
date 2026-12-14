@@ -115,11 +115,18 @@ export const dirtyDozenTests: SecurityTestCase[] = [
     expected: 'PERMISSION_DENIED',
   },
   {
-    name: '14. Non-Owner Changing Global API Source',
+    name: '14. Non-Owner Changing Global API Source or Roxy Proxy',
     path: '/appConfig/sourceSettings',
     operation: 'update',
     auth: { uid: 'user1', email: 'attacker@gmail.com', emailVerified: true },
-    payload: { activeProvider: 'komiku', customApiUrl: '', updatedBy: 'attacker@gmail.com' },
+    payload: {
+      activeProvider: 'komiku',
+      customApiUrl: '',
+      komikuRestApiUrl: 'https://evil.example',
+      roxyProxyUrl: 'https://evil.workers.dev',
+      roxyDirectMode: true,
+      updatedBy: 'attacker@gmail.com',
+    },
     expected: 'PERMISSION_DENIED',
   },
   {
@@ -127,6 +134,13 @@ export const dirtyDozenTests: SecurityTestCase[] = [
     path: '/bansByIp',
     operation: 'list',
     auth: { uid: 'user1', email: 'attacker@gmail.com', emailVerified: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '16. Unverified User Reading Global App Config',
+    path: '/appConfig/sourceSettings',
+    operation: 'get',
+    auth: { uid: 'user1', email: 'unverified@gmail.com', emailVerified: false },
     expected: 'PERMISSION_DENIED',
   },
 ];

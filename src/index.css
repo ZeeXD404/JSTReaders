@@ -50,3 +50,226 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: max(0.25rem, env(safe-area-inset-bottom));
+}
+
+.oc-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.oc-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.oc-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+.oc-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+/* Avatar Frame & VIP Chibi Animations */
+@keyframes jst-orbit-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes jst-orbit-ccw {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes jst-aura-pulse {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes jst-spark-float {
+  0%, 100% {
+    opacity: 0.35;
+    transform: translateY(0px) scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.2);
+  }
+}
+
+.jst-spin-slow {
+  animation: jst-orbit-cw 11s linear infinite;
+  will-change: transform;
+}
+
+.jst-spin-medium {
+  animation: jst-orbit-cw 6.5s linear infinite;
+  will-change: transform;
+}
+
+.jst-spin-ccw {
+  animation: jst-orbit-ccw 8.5s linear infinite;
+  will-change: transform;
+}
+
+.jst-aura-breathe {
+  animation: jst-aura-pulse 2.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.jst-spark-bob {
+  animation: jst-spark-float 2.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.jst-dc-avatar-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.jst-dc-decoration-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 10;
+  transform: scale(1.04);
+  transform-origin: center center;
+}
+
+@keyframes jst-chibi-float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-3px) rotate(1.5deg); }
+}
+
+@keyframes jst-vip-twinkle {
+  0%, 100% { opacity: 0.45; transform: scale(0.82); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+
+.jst-chibi-companion {
+  animation: jst-chibi-float 2.9s ease-in-out infinite;
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+.jst-vip-chibi-sprite {
+  position: absolute;
+  right: -28%;
+  bottom: -6%;
+  height: 76%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 20;
+  image-rendering: auto;
+}
+
+.jst-vip-spark {
+  animation: jst-vip-twinkle 2.1s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Pure SVG/CSS Achievement Badge Animations */
+@keyframes oc-badge-glitch-a {
+  0%, 86%, 100% { transform: translate(0, 0); opacity: 0.72; }
+  88% { transform: translate(-2.2px, -0.6px); opacity: 0.95; }
+  90% { transform: translate(1.8px, 0.4px); opacity: 0.65; }
+  92% { transform: translate(-1.4px, 0.2px); opacity: 0.9; }
+  94% { transform: translate(0, 0); opacity: 0.72; }
+}
+
+@keyframes oc-badge-glitch-b {
+  0%, 84%, 100% { transform: translate(0, 0); opacity: 0.72; }
+  86% { transform: translate(2.4px, 0.5px); opacity: 0.95; }
+  89% { transform: translate(-2px, -0.5px); opacity: 0.6; }
+  93% { transform: translate(1.2px, 0); opacity: 0.85; }
+  96% { transform: translate(0, 0); opacity: 0.72; }
+}
+
+@keyframes oc-badge-scan {
+  0% { transform: translateY(-100%); opacity: 0; }
+  12% { opacity: 0.55; }
+  88% { opacity: 0.55; }
+  100% { transform: translateY(580%); opacity: 0; }
+}
+
+@keyframes oc-badge-neon {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+  20%, 24%, 55% { opacity: 0.7; }
+}
+
+@keyframes oc-badge-holo {
+  0% { transform: translateX(-140%) skewX(-22deg); }
+  55%, 100% { transform: translateX(320%) skewX(-22deg); }
+}
+
+@keyframes oc-badge-burst {
+  0%, 100% { transform: scale(0.92); opacity: 0.45; }
+  50% { transform: scale(1.18); opacity: 0.95; }
+}
+
+@keyframes oc-badge-cursor {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes oc-badge-matrix {
+  0% { transform: translateY(-28px); opacity: 0.25; }
+  50% { opacity: 0.85; }
+  100% { transform: translateY(34px); opacity: 0.2; }
+}
+
+@keyframes oc-badge-aurora {
+  0%, 100% { transform: translateX(-8px) skewX(-6deg); opacity: 0.45; }
+  50% { transform: translateX(12px) skewX(6deg); opacity: 0.85; }
+}
+
+@keyframes oc-badge-prism {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+@keyframes oc-badge-radar {
+  0% { stroke-dashoffset: 40; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jst-spin-slow,
+  .jst-spin-medium,
+  .jst-spin-ccw,
+  .jst-aura-breathe,
+  .jst-spark-bob,
+  .oc-badge-anim,
+  .jst-chibi-companion,
+  .jst-vip-spark {
+    animation: none !important;
+  }
+}
+
