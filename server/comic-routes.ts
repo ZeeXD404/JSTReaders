@@ -7,9 +7,9 @@ import {
   isSafePublicHttpUrl,
   normalizeSafeRasterImageMime,
   resolvePublicDomain,
-} from './http-stealth';
-import { extractClientIp, verifyBearerToken } from './auth';
-import { isEmailBanned, isIpBanned } from './config-store';
+} from './http-stealth.js';
+import { extractClientIp, verifyBearerToken } from './auth.js';
+import { isEmailBanned, isIpBanned } from './config-store.js';
 import type {
   ComicCardItem,
   ComicChapterData,
@@ -21,7 +21,7 @@ import type {
   ComicSeriesDetail,
   ComicSortMode,
   ComicStatusFilter,
-} from '../src/shared/comicTypes';
+} from '../src/shared/comicTypes.js';
 import {
   BACAKOMIK_WEB_BASE,
   COMIC_PROVIDER_LABELS,
@@ -59,7 +59,7 @@ import {
   parseDirectKomikuDetailHtml,
   parseDirectKomikuListHtml,
   sanitizeComicImageUrl,
-} from '../src/shared/comicSources';
+} from '../src/shared/comicSources.js';
 
 const COMIC_CACHE_TTL_MS = 4 * 60 * 1000;
 const comicServerCache = new Map<string, { expiresAt: number; payload: unknown }>();

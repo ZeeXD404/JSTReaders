@@ -6,8 +6,8 @@ import {
   requireOwnerAuth,
   requireVerifiedAuth,
   type AuthedRequest,
-} from './auth';
-import { createComicRouter } from './comic-routes';
+} from './auth.js';
+import { createComicRouter } from './comic-routes.js';
 import {
   addBannedEmail,
   addBannedIp,
@@ -17,7 +17,7 @@ import {
   removeBannedEmail,
   removeBannedIp,
   syncBansSnapshot,
-} from './config-store';
+} from './config-store.js';
 
 export function createApiApp(): Express {
   const app = express();

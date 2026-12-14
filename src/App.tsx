@@ -159,6 +159,7 @@ function MainApp() {
         const token = await nextUser.getIdToken();
         if (!mounted) return;
 
+        const ownerSession = isOwnerUser(nextUser);
         const [visitResRaw, emailBan] = await Promise.all([
           fetch('/api/session/visit', {
             method: 'POST',
@@ -166,15 +167,20 @@ function MainApp() {
               'Content-Type': 'application/json',
               Authorization: `Bearer ${token}`,
             },
-          }),
-          nextUser.email
+          }).catch(() => null),
+          nextUser.email && !ownerSession
             ? checkMyEmailBan(nextUser.email).catch(() => null)
             : Promise.resolve(null),
         ]);
 
-        const visitData = await visitResRaw.json().catch(() => ({}));
+        const visitData = visitResRaw
+          ? await visitResRaw.json().catch(() => ({}))
+          : {};
 
-        if (!visitResRaw.ok || visitData.banned || emailBan) {
+        if (
+          !ownerSession &&
+          (emailBan || (visitResRaw?.status === 403 && visitData?.banned === true))
+        ) {
           if (mounted) {
             setBanReason(
               emailBan?.reason ||

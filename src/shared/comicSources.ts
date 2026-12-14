@@ -37,7 +37,7 @@ import type {
   ComicSeriesDetail,
   ComicSortMode,
   ComicStatusFilter
-} from './comicTypes';
+} from './comicTypes.js';
 
 export const COMIC_SANKA_BASE = 'https://www.sankavollerei.web.id';
 export const KOMIKU_API_BASE = 'https://api.komiku.org';
