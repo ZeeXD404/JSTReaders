@@ -236,7 +236,7 @@ function normalizeComicProviderParam(raw: unknown): ComicProviderId | undefined 
 
 function buildComicRefererCandidates(imageUrl: string, customReferer?: string): string[] {
   const refs: string[] = [];
-  if (customReferer && /^https?:\/\//i.test(customReferer)) {
+  if (customReferer && isSafePublicHttpUrl(customReferer)) {
     refs.push(customReferer);
   }
   try {
@@ -312,15 +312,22 @@ async function fetchComicImageBinaryStrict(
         if (resp.status >= 300 && resp.status < 400) {
           const loc = resp.headers?.location;
           if (typeof loc !== 'string' || !loc.trim()) break;
-          currentUrl = new URL(loc.trim(), currentUrl).toString();
+          try {
+            currentUrl = new URL(loc.trim(), currentUrl).toString();
+          } catch {
+            break;
+          }
           continue;
-        }
-        const safeMime = normalizeSafeRasterImageMime(String(resp.headers?.['content-type'] || ''));
-        if (!safeMime) {
-          break;
         }
         const buf = Buffer.from(resp.data);
         if (buf.length < 100) break;
+        const safeMime = normalizeSafeRasterImageMime(
+          String(resp.headers?.['content-type'] || ''),
+          buf
+        );
+        if (!safeMime) {
+          break;
+        }
         return {
           data: buf,
           contentType: safeMime,

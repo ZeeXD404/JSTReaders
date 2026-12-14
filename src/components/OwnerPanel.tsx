@@ -18,6 +18,7 @@ import {
   VolumeX,
   XCircle,
 } from 'lucide-react';
+import { Capacitor } from '@capacitor/core';
 import { isOwnerUser, OWNER_EMAIL } from '../lib/firebase';
 import {
   addEmailBan,
@@ -67,7 +68,18 @@ interface OwnerPanelProps {
   mutedUsersMap: Record<string, MutedUserRecord>;
 }
 
-export const OwnerPanel: React.FC<OwnerPanelProps> = ({
+const ADMIN_API_BASE = Capacitor.isNativePlatform() ? 'https://jst-readers.vercel.app' : '';
+
+export const OwnerPanel: React.FC<OwnerPanelProps> = (props) => {
+  if (!isOwnerUser(props.user)) {
+    return null;
+  }
+  return <OwnerPanelInner {...props} />;
+};
+
+export default OwnerPanel;
+
+const OwnerPanelInner: React.FC<OwnerPanelProps> = ({
   user,
   moderatorUids,
   bannedUids,
@@ -75,9 +87,6 @@ export const OwnerPanel: React.FC<OwnerPanelProps> = ({
   userBadgesMap,
   mutedUsersMap,
 }) => {
-  if (!isOwnerUser(user)) {
-    return null;
-  }
 
   const [subTab, setSubTab] = useState<'qris' | 'users' | 'visitors' | 'bans'>('qris');
   const [loading, setLoading] = useState(true);
@@ -122,7 +131,7 @@ export const OwnerPanel: React.FC<OwnerPanelProps> = ({
     try {
       const token = await user.getIdToken();
       const [overviewRes, logs, bans, fetchedProfiles] = await Promise.all([
-        fetch('/api/admin/overview', {
+        fetch(`${ADMIN_API_BASE}/api/admin/overview`, {
           headers: { Authorization: `Bearer ${token}` },
         }),
         fetchVisitorLogs(user),
@@ -139,7 +148,7 @@ export const OwnerPanel: React.FC<OwnerPanelProps> = ({
       setIpBans(bans.ips);
       setProfiles(fetchedProfiles);
 
-      await fetch('/api/admin/bans/sync', {
+      await fetch(`${ADMIN_API_BASE}/api/admin/bans/sync`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -313,7 +322,7 @@ export const OwnerPanel: React.FC<OwnerPanelProps> = ({
     setStatusMsg(null);
     try {
       const token = await user.getIdToken();
-      const res = await fetch('/api/admin/bans', {
+      const res = await fetch(`${ADMIN_API_BASE}/api/admin/bans`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -321,7 +330,7 @@ export const OwnerPanel: React.FC<OwnerPanelProps> = ({
         },
         body: JSON.stringify({ kind, target: clean }),
       });
-      const body = await res.json();
+      const body = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(body.error || 'Gagal memblokir target.');
 
       if (kind === 'email') {
@@ -334,7 +343,7 @@ export const OwnerPanel: React.FC<OwnerPanelProps> = ({
       setStatusMsg(`${kind === 'email' ? 'Email' : 'IP'} "${clean}" berhasil diblokir.`);
       await loadOwnerData();
     } catch (err: any) {
-      setErrorMsg(err?.message || 'Gagal memproses blokir.');
+      setErrorMsg(formatFriendlyError(err, 'Gagal memproses blokir.'));
     }
   };
 
@@ -343,7 +352,7 @@ export const OwnerPanel: React.FC<OwnerPanelProps> = ({
     setStatusMsg(null);
     try {
       const token = await user.getIdToken();
-      await fetch('/api/admin/bans', {
+      await fetch(`${ADMIN_API_BASE}/api/admin/bans`, {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',
@@ -360,7 +369,7 @@ export const OwnerPanel: React.FC<OwnerPanelProps> = ({
       setStatusMsg(`Blokir ${kind === 'email' ? 'Email' : 'IP'} "${targetVal}" dicabut.`);
       await loadOwnerData();
     } catch (err: any) {
-      setErrorMsg(err?.message || 'Gagal mencabut blokir.');
+      setErrorMsg(formatFriendlyError(err, 'Gagal mencabut blokir.'));
     }
   };
 
@@ -408,7 +417,7 @@ export const OwnerPanel: React.FC<OwnerPanelProps> = ({
             Panel Owner JST Readers
           </h1>
           <p className="text-xs text-zinc-400">
-            Login terverifikasi sebagai {OWNER_EMAIL}. Kelola pembayaran QRIS, bingkai pengguna, staf, dan keamanan akses.
+            Sesi Owner terverifikasi. Kelola pembayaran QRIS, bingkai pengguna, staf, dan keamanan akses.
           </p>
         </div>
 

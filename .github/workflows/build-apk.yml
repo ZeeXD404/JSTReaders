@@ -33,10 +33,11 @@ jobs:
           npm install --legacy-peer-deps @capacitor/core@^7.0.0 @capacitor/cli@^7.0.0 @capacitor/android@^7.0.0 @capacitor/app@^7.0.0 @capacitor/browser@^7.0.0
           if [ ! -d "android" ]; then npx cap add android; fi
           npx cap sync android
+          node scripts/generate-android-icons.mjs
           node -e '
             const fs = require("fs");
-            const p = "android/app/src/main/AndroidManifest.xml";
-            let xml = fs.readFileSync(p, "utf8");
+            const manifestPath = "android/app/src/main/AndroidManifest.xml";
+            let xml = fs.readFileSync(manifestPath, "utf8");
             if (!xml.includes("com.jstreaders.app")) {
               const filter = `
             <intent-filter>
@@ -46,20 +47,104 @@ jobs:
                 <data android:scheme="com.jstreaders.app" android:host="auth" />
             </intent-filter>`;
               xml = xml.replace("</activity>", `${filter}\n        </activity>`);
-              fs.writeFileSync(p, xml, "utf8");
             }
-          '
+            if (/android:allowBackup="true"/.test(xml)) {
+              xml = xml.replace(/android:allowBackup="true"/g, "android:allowBackup=\"false\"");
+            } else if (!xml.includes("android:allowBackup=")) {
+              xml = xml.replace("<application", "<application\n        android:allowBackup=\"false\"");
+            }
+            if (/android:usesCleartextTraffic="true"/.test(xml)) {
+              xml = xml.replace(/android:usesCleartextTraffic="true"/g, "android:usesCleartextTraffic=\"false\"");
+            } else if (!xml.includes("android:usesCleartextTraffic=")) {
+              xml = xml.replace("<application", "<application\n        android:usesCleartextTraffic=\"false\"");
+            }
+            fs.writeFileSync(manifestPath, xml, "utf8");
 
-      - name: Build Debug APK
+            const proguardRules = `
+-optimizationpasses 3
+-allowaccessmodification
+-repackageclasses '\''o'\''
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+
+-keep class com.getcapacitor.** { *; }
+-keep class * extends com.getcapacitor.Plugin { *; }
+-keep class * extends com.getcapacitor.BridgeActivity { *; }
+-keepclassmembers class * {
+    @android.webkit.JavascriptInterface <methods>;
+}
+-keepclassmembers class * {
+    @com.getcapacitor.annotation.CapacitorPlugin *;
+    @com.getcapacitor.PluginMethod *;
+}
+-keep class androidx.webkit.** { *; }
+-dontwarn androidx.webkit.**
+
+-assumenosideeffects class android.util.Log {
+    public static boolean isLoggable(java.lang.String, int);
+    public static int v(...);
+    public static int d(...);
+    public static int i(...);
+    public static int w(...);
+    public static int e(...);
+}
+`.trimStart();
+            fs.writeFileSync("android/app/proguard-rules.pro", proguardRules, "utf8");
+
+            const hasKeystore = Boolean(
+              process.env.ANDROID_KEYSTORE_BASE64 &&
+              process.env.ANDROID_KEYSTORE_PASSWORD &&
+              process.env.ANDROID_KEY_ALIAS &&
+              process.env.ANDROID_KEY_PASSWORD
+            );
+            if (hasKeystore) {
+              fs.writeFileSync(
+                "android/app/release.keystore",
+                Buffer.from(process.env.ANDROID_KEYSTORE_BASE64, "base64")
+              );
+            }
+
+            const gradlePath = "android/app/build.gradle";
+            let gradle = fs.readFileSync(gradlePath, "utf8");
+            const releaseSigningConfig = hasKeystore
+              ? `    signingConfigs {\n        release {\n            storeFile file("release.keystore")\n            storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")\n            keyAlias System.getenv("ANDROID_KEY_ALIAS")\n            keyPassword System.getenv("ANDROID_KEY_PASSWORD")\n        }\n    }\n`
+              : "";
+            const releaseBlock = `buildTypes {\n        release {\n            minifyEnabled true\n            shrinkResources true\n            debuggable false\n            signingConfig ${hasKeystore ? "signingConfigs.release" : "signingConfigs.debug"}\n            proguardFiles getDefaultProguardFile('\''proguard-android-optimize.txt'\''), '\''proguard-rules.pro'\''\n        }\n    }`;
+
+            if (hasKeystore && !gradle.includes("signingConfigs {")) {
+              gradle = gradle.replace("buildTypes {", `${releaseSigningConfig}    buildTypes {`);
+            }
+            const buildTypesRe = /buildTypes\s*\{[\s\S]*?release\s*\{[\s\S]*?\}\s*\}/;
+            if (!buildTypesRe.test(gradle)) {
+              throw new Error("Could not locate buildTypes.release in android/app/build.gradle");
+            }
+            gradle = gradle.replace(buildTypesRe, releaseBlock);
+            fs.writeFileSync(gradlePath, gradle, "utf8");
+          '
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+
+      - name: Build Hardened Release APK
         working-directory: android
-        run: ./gradlew assembleDebug
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: ./gradlew assembleRelease
 
       - name: Print APK SHA-1 & SHA-256
         run: |
-          APK_PATH="android/app/build/outputs/apk/debug/app-debug.apk"
+          APK_PATH="android/app/build/outputs/apk/release/app-release.apk"
+          if [ ! -f "$APK_PATH" ]; then
+            echo "Release APK not found at $APK_PATH"
+            exit 1
+          fi
           APKSIGNER="$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools" -name apksigner 2>/dev/null | sort -V | tail -n 1)"
           {
-            echo "=== APK Signing Certificate (SHA-1 & SHA-256) ==="
+            echo "=== Release APK Signing Certificate (SHA-1 & SHA-256) ==="
             if [ -n "$APKSIGNER" ] && [ -x "$APKSIGNER" ]; then
               "$APKSIGNER" verify --print-certs "$APK_PATH"
             fi
@@ -68,7 +153,7 @@ jobs:
             (cd android && ./gradlew signingReport --quiet) | grep -E "Variant:|Store:|Alias:|MD5:|SHA1:|SHA-256:" || true
           } | tee signing-info.txt
           {
-            echo "### APK Signing Fingerprints"
+            echo "### Release APK Signing Fingerprints"
             echo '```'
             cat signing-info.txt
             echo '```'
@@ -77,5 +162,5 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: jst-readers-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: jst-readers-release-apk
+          path: android/app/build/outputs/apk/release/app-release.apk

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowDownUp,
   ArrowLeft,
@@ -107,6 +107,8 @@ interface ComicReaderPanelProps {
   onOpenStore?: () => void;
   onOpenOwnerPanel?: () => void;
   onSignOut?: () => void;
+  onReadingViewChange?: (immersive: boolean) => void;
+  onRegisterBackHandler?: (handler: (() => boolean) | null) => void;
   skipSplash?: boolean;
 }
 
@@ -232,6 +234,8 @@ export const ComicReaderPanel: React.FC<ComicReaderPanelProps> = ({
   onOpenStore,
   onOpenOwnerPanel,
   onSignOut,
+  onReadingViewChange,
+  onRegisterBackHandler,
   skipSplash = false
 }) => {
   // Optional splash on entry (skipped if parent app already ran splash)
@@ -239,6 +243,18 @@ export const ComicReaderPanel: React.FC<ComicReaderPanelProps> = ({
   const [splashStatus, setSplashStatus] = useState('Menyiapkan perpustakaan JSTReaders...');
 
   const [subView, setSubView] = useState<'main' | 'series' | 'reader'>('main');
+  const chapterBackHandlerRef = useRef<(() => boolean) | null>(null);
+  const bannerTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    onReadingViewChange?.(subView === 'series' || subView === 'reader');
+  }, [subView, onReadingViewChange]);
+
+  useEffect(() => {
+    return () => {
+      onReadingViewChange?.(false);
+    };
+  }, [onReadingViewChange]);
   const [mainTab, setMainTab] = useState<KomikkuMainTab>('browse');
   const [browseSubTab, setBrowseSubTab] = useState<BrowseSubTab>('catalog');
 
@@ -288,9 +304,67 @@ export const ComicReaderPanel: React.FC<ComicReaderPanelProps> = ({
   const [sharingToChat, setSharingToChat] = useState(false);
 
   const pushBanner = (msg: string) => {
+    if (bannerTimerRef.current !== null) {
+      window.clearTimeout(bannerTimerRef.current);
+    }
     setStatusBanner(msg);
-    window.setTimeout(() => setStatusBanner(null), 2600);
+    bannerTimerRef.current = window.setTimeout(() => {
+      setStatusBanner(null);
+      bannerTimerRef.current = null;
+    }, 2600);
   };
+
+  useEffect(() => {
+    return () => {
+      if (bannerTimerRef.current !== null) {
+        window.clearTimeout(bannerTimerRef.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!onRegisterBackHandler) return;
+    const handleBack = () => {
+      if (subView === 'reader') {
+        if (chapterBackHandlerRef.current?.()) {
+          return true;
+        }
+        setSubView(activeSeries ? 'series' : 'main');
+        return true;
+      }
+      if (showPartyModal) {
+        setShowPartyModal(false);
+        return true;
+      }
+      if (subView === 'series') {
+        setSubView('main');
+        return true;
+      }
+      if (showFilterModal) {
+        setShowFilterModal(false);
+        return true;
+      }
+      if (mainTab === 'browse' && isSearchActive) {
+        setIsSearchActive(false);
+        return true;
+      }
+      if (mainTab !== 'browse') {
+        setMainTab('browse');
+        return true;
+      }
+      return false;
+    };
+    onRegisterBackHandler(handleBack);
+    return () => onRegisterBackHandler(null);
+  }, [
+    onRegisterBackHandler,
+    subView,
+    activeSeries,
+    showPartyModal,
+    showFilterModal,
+    mainTab,
+    isSearchActive
+  ]);
 
   const loadHome = async (
     page = 1,
@@ -728,6 +802,9 @@ export const ComicReaderPanel: React.FC<ComicReaderPanelProps> = ({
               setHistoryItems(updated);
             }}
             onExpGranted={onExpGranted}
+            onRegisterBackHandler={(fn) => {
+              chapterBackHandlerRef.current = fn;
+            }}
           />
         </div>
       );
@@ -1311,7 +1388,7 @@ export const ComicReaderPanel: React.FC<ComicReaderPanelProps> = ({
         {/* Top App Bar */}
         <header className="px-4 sm:px-6 py-3 bg-[#161821] border-b border-white/[0.06] flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
-            {onExitComics && (
+            {onExitComics ? (
               <button
                 type="button"
                 onClick={onExitComics}
@@ -1320,6 +1397,10 @@ export const ComicReaderPanel: React.FC<ComicReaderPanelProps> = ({
               >
                 <ArrowLeft className="w-4 h-4" />
               </button>
+            ) : (
+              <div className="md:hidden shrink-0">
+                <JstReadersLogo size="sm" />
+              </div>
             )}
             <div className="min-w-0">
               <h2 className="text-base font-extrabold text-white truncate leading-tight">
@@ -1399,6 +1480,32 @@ export const ComicReaderPanel: React.FC<ComicReaderPanelProps> = ({
             </button>
           </div>
         </header>
+
+        {/* Mobile Komik Sub-Tabs (< md) below header so bottom dock stays clean for app features */}
+        <nav
+          aria-label="Sub-menu JSTReaders"
+          className={`md:hidden shrink-0 bg-[#14161f] border-b border-white/[0.06] px-3 py-2 flex items-center gap-1.5 overflow-x-auto ${NO_SCROLLBAR}`}
+        >
+          {KOMIKKU_TABS.map((t) => {
+            const Icon = t.icon;
+            const active = mainTab === t.id;
+            return (
+              <button
+                key={`mob-sub:${t.id}`}
+                type="button"
+                onClick={() => setMainTab(t.id)}
+                className={`min-h-[36px] px-3 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition ${
+                  active
+                    ? 'bg-teal-500/20 text-teal-200 border border-teal-400/40'
+                    : 'bg-white/[0.04] text-zinc-400 hover:text-white border border-transparent'
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5 shrink-0" />
+                <span>{t.label}</span>
+              </button>
+            );
+          })}
+        </nav>
 
         {/* Scrollable Content Area */}
         <div className="flex-1 min-h-0 overflow-y-auto oc-scrollbar p-4 sm:p-6 space-y-6">
@@ -2324,42 +2431,6 @@ export const ComicReaderPanel: React.FC<ComicReaderPanelProps> = ({
             </div>
           )}
         </div>
-
-        {/* ==================== MOBILE 5-TAB BOTTOM BAR (< md) ==================== */}
-        <nav
-          aria-label="Navigasi JSTReaders"
-          className="md:hidden shrink-0 bg-[#151720] border-t border-white/[0.08] px-2 pt-1.5 pb-safe"
-        >
-          <div className="grid grid-cols-5 h-15 items-center gap-1">
-            {KOMIKKU_TABS.map((t) => {
-              const Icon = t.icon;
-              const active = mainTab === t.id;
-              return (
-                <button
-                  key={`mob:${t.id}`}
-                  type="button"
-                  onClick={() => setMainTab(t.id)}
-                  className="min-h-[48px] flex flex-col items-center justify-center gap-1 cursor-pointer select-none"
-                >
-                  <span
-                    className={`px-3.5 py-1 rounded-full transition flex items-center justify-center ${
-                      active ? 'bg-teal-500/25 text-teal-200' : 'text-zinc-400'
-                    }`}
-                  >
-                    <Icon className="w-4 h-4" />
-                  </span>
-                  <span
-                    className={`text-[11px] font-semibold whitespace-nowrap leading-none ${
-                      active ? 'text-teal-200' : 'text-zinc-400'
-                    }`}
-                  >
-                    {t.label}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </nav>
       </div>
 
       {/* ==================== KOMIKKU FILTER & GENRE MODAL SHEET ==================== */}

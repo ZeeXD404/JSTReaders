@@ -15,9 +15,18 @@ export class ErrorBoundary extends React.Component<
   }
 
   static getDerivedStateFromError(error: Error): ErrorBoundaryState {
+    const raw = String(error?.message || '').trim();
+    const looksSensitive =
+      raw.startsWith('{') ||
+      raw.includes('authInfo') ||
+      raw.includes('permission-denied') ||
+      raw.includes('PERMISSION_DENIED') ||
+      raw.length > 180;
     return {
       hasError: true,
-      message: error.message || 'Terjadi kesalahan yang tidak terduga.',
+      message: looksSensitive || !raw
+        ? 'Terjadi kendala saat memproses data aplikasi. Silakan muat ulang halaman.'
+        : raw,
     };
   }
 
@@ -32,7 +41,7 @@ export class ErrorBoundary extends React.Component<
             <p className="text-sm text-zinc-400 leading-relaxed">
               Aplikasi mengalami kendala saat memproses data. Silakan muat ulang halaman untuk memulihkan sesi baca Anda.
             </p>
-            <div className="text-xs font-mono text-rose-400 bg-zinc-950/70 border border-zinc-800 rounded-lg p-3 break-words">
+            <div className="text-xs text-rose-300 bg-zinc-950/70 border border-zinc-800 rounded-lg p-3 break-words">
               {this.state.message}
             </div>
             <button

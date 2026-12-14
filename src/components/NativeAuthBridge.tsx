@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { GoogleAuthProvider } from 'firebase/auth';
 import { ExternalLink, ShieldAlert } from 'lucide-react';
 import {
@@ -11,6 +11,21 @@ export const NativeAuthBridge: React.FC = () => {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [deepLinkUrl, setDeepLinkUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!deepLinkUrl) return;
+    const clearTimer = window.setTimeout(() => setDeepLinkUrl(null), 90_000);
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        window.setTimeout(() => setDeepLinkUrl(null), 4000);
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => {
+      window.clearTimeout(clearTimer);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
+  }, [deepLinkUrl]);
 
   const handleStartGoogleLogin = async () => {
     setBusy(true);
@@ -39,7 +54,7 @@ export const NativeAuthBridge: React.FC = () => {
       } else if (code.includes('popup-blocked')) {
         setError('Popup diblokir oleh browser. Izinkan popup lalu ketuk tombol di bawah lagi.');
       } else {
-        setError(err?.message || 'Gagal menyelesaikan login Google.');
+        setError('Gagal menyelesaikan login Google. Silakan coba lagi.');
       }
     } finally {
       setBusy(false);

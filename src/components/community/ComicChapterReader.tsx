@@ -62,6 +62,7 @@ interface ComicChapterReaderProps {
   canControlSync?: boolean;
   remotePageIndex?: number;
   onBroadcastPage?: (pageIndex: number) => void;
+  onRegisterBackHandler?: (handler: (() => boolean) | null) => void;
 }
 
 const REQUIRED_READ_SECONDS = 120; // Matches Firestore anti-farm cooldown (2 minutes genuine reading)
@@ -98,7 +99,8 @@ export const ComicChapterReader: React.FC<ComicChapterReaderProps> = ({
   readingPartyMode = false,
   canControlSync = true,
   remotePageIndex,
-  onBroadcastPage
+  onBroadcastPage,
+  onRegisterBackHandler
 }) => {
   const [settings, setSettings] = useState<ComicReaderSettings>(() => getComicReaderSettings());
   const [showHud, setShowHud] = useState(true);
@@ -133,6 +135,24 @@ export const ComicChapterReader: React.FC<ComicChapterReaderProps> = ({
   };
 
   const [commentRetryNonce, setCommentRetryNonce] = useState(0);
+
+  useEffect(() => {
+    if (!onRegisterBackHandler) return;
+    const handleBack = () => {
+      if (showSettings) {
+        setShowSettings(false);
+        return true;
+      }
+      if (showComments) {
+        setShowComments(false);
+        return true;
+      }
+      onBackToSeries();
+      return true;
+    };
+    onRegisterBackHandler(handleBack);
+    return () => onRegisterBackHandler(null);
+  }, [onRegisterBackHandler, showSettings, showComments, onBackToSeries]);
 
   // Reset per-chapter state when chapterSlug changes
   useEffect(() => {
@@ -598,7 +618,9 @@ export const ComicChapterReader: React.FC<ComicChapterReaderProps> = ({
                 Belum ada komentar di chapter ini. Jadilah yang pertama!
               </div>
             ) : (
-              comments.map((c, idx) => (
+              (() => {
+                const nowMs = Date.now();
+                return comments.map((c, idx) => (
                 <div key={c.id || `comment:${idx}`} className="rounded-xl bg-white/5 p-2.5 space-y-1">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
@@ -621,7 +643,7 @@ export const ComicChapterReader: React.FC<ComicChapterReaderProps> = ({
                       </span>
                     </div>
                     <div className="flex items-center gap-1.5 shrink-0">
-                      <span className="text-[10px] text-zinc-500">{formatRemaining24h(c.expiresAtMs, Date.now())}</span>
+                      <span className="text-[10px] text-zinc-500">{formatRemaining24h(c.expiresAtMs, nowMs)}</span>
                       {(c.uid === profile.uid || isStaff) && (
                         <button
                           type="button"
@@ -640,7 +662,8 @@ export const ComicChapterReader: React.FC<ComicChapterReaderProps> = ({
                   </div>
                   <p className="text-xs text-zinc-200 whitespace-pre-wrap break-words">{c.text}</p>
                 </div>
-              ))
+                ));
+              })()
             )}
           </div>
 

@@ -26,11 +26,12 @@ export function createApiApp(): Express {
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '512kb' }));
 
+  const IS_VERCEL_RUNTIME = Boolean(process.env.VERCEL || process.env.VERCEL_ENV);
   const ALLOWED_ORIGINS = new Set([
     'https://jst-readers.vercel.app',
     'https://localhost',
-    'http://localhost',
     'capacitor://localhost',
+    ...(!IS_VERCEL_RUNTIME ? ['http://localhost', 'http://localhost:3000'] : []),
   ]);
 
   app.use((req, res, next) => {

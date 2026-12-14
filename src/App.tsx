@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import type { User } from 'firebase/auth';
 import { onAuthStateChanged } from 'firebase/auth';
 import {
@@ -9,11 +9,10 @@ import {
   User as UserIcon,
 } from 'lucide-react';
 import { Capacitor } from '@capacitor/core';
+import { App as CapacitorApp } from '@capacitor/app';
 import { AuthGate } from './components/AuthGate';
 import { ErrorBoundary } from './components/ErrorBoundary';
-import { JstLogo } from './components/JstLogo';
 import { NativeAuthBridge } from './components/NativeAuthBridge';
-import { OwnerPanel } from './components/OwnerPanel';
 import { SplashScreen } from './components/SplashScreen';
 import { ComicReaderPanel } from './components/community/ComicReaderPanel';
 import FrameStoreQrisPanel from './components/community/FrameStoreQrisPanel';
@@ -29,6 +28,7 @@ import {
 import { checkMyEmailBan, recordVisitorLog } from './lib/storage';
 import {
   ensureUserAccountAndProfile,
+  formatFriendlyError,
   isMuteActive,
   subscribeAchievementBadges,
   subscribeAllMutedUsers,
@@ -45,8 +45,10 @@ import {
   type WatchedEpisodeRecord,
 } from './services/communityService';
 import type { AchievementBadgeRecord } from './shared/achievementBadges';
-import { calculateCultivationProgress, type PaidFrameId } from './shared/cultivationSystem';
+import type { PaidFrameId } from './shared/cultivationSystem';
 import type { NavTab } from './types';
+
+const OwnerPanel = lazy(() => import('./components/OwnerPanel'));
 
 function MainApp() {
   const [showSplash, setShowSplash] = useState(true);
@@ -60,6 +62,7 @@ function MainApp() {
   const [sessionAllowed, setSessionAllowed] = useState(false);
   const [banReason, setBanReason] = useState<string | null>(null);
   const [nativeAuthError, setNativeAuthError] = useState<string | null>(null);
+  const [sessionError, setSessionError] = useState<string | null>(null);
   const [sessionReloadNonce, setSessionReloadNonce] = useState(0);
 
   // Community & Reader Firestore States
@@ -72,8 +75,10 @@ function MainApp() {
   const [moderatorUids, setModeratorUids] = useState<Set<string>>(new Set());
   const [bannedUids, setBannedUids] = useState<Set<string>>(new Set());
   const [preselectedFrameId, setPreselectedFrameId] = useState<PaidFrameId | null>(null);
+  const [isReadingComic, setIsReadingComic] = useState(false);
 
   const loggedUidRef = useRef<string | null>(null);
+  const comicBackHandlerRef = useRef<(() => boolean) | null>(null);
 
   const isOwner = useMemo(() => isOwnerUser(user), [user]);
   const isTeamAdmin = useMemo(
@@ -156,12 +161,14 @@ function MainApp() {
       if (!nextUser || !nextUser.emailVerified) {
         setSessionAllowed(false);
         setBanReason(null);
+        setSessionError(null);
         setMyProfile(null);
         setWatchedEpisodes([]);
         loggedUidRef.current = null;
         return;
       }
 
+      setSessionError(null);
       setCheckingSession(true);
       try {
         const token = await nextUser.getIdToken();
@@ -259,6 +266,15 @@ function MainApp() {
         }
       } catch (err) {
         console.error('Session initialization error:', err);
+        if (mounted) {
+          setSessionAllowed(false);
+          setSessionError(
+            formatFriendlyError(
+              err,
+              'Gagal memuat profil pembaca. Periksa koneksi internet Anda lalu coba masuk kembali.'
+            )
+          );
+        }
       } finally {
         if (mounted) {
           setCheckingSession(false);
@@ -279,6 +295,38 @@ function MainApp() {
     }
   }, [activeTab, isOwner]);
 
+  // Handle Android hardware Back button cleanly across reader/series/tabs
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    let active = true;
+    let listenerHandle: { remove: () => Promise<void> } | null = null;
+
+    void CapacitorApp.addListener('backButton', () => {
+      if (!active) return;
+      if (activeTab === 'comics') {
+        if (comicBackHandlerRef.current?.()) {
+          return;
+        }
+        void CapacitorApp.minimizeApp().catch(() => {});
+        return;
+      }
+      setActiveTab('comics');
+    })
+      .then((handle) => {
+        if (active) {
+          listenerHandle = handle;
+        } else {
+          void handle.remove().catch(() => {});
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      active = false;
+      void listenerHandle?.remove().catch(() => {});
+    };
+  }, [activeTab]);
+
   // 1. Always show SplashScreen first on app launch
   if (showSplash) {
     return (
@@ -296,95 +344,32 @@ function MainApp() {
       <AuthGate
         user={user}
         banReason={banReason}
-        externalError={nativeAuthError}
+        externalError={nativeAuthError || sessionError}
         checkingSession={checkingSession}
-        onUserVerified={() => setSessionReloadNonce((n) => n + 1)}
+        onUserVerified={() => {
+          setSessionError(null);
+          setSessionReloadNonce((n) => n + 1);
+        }}
       />
     );
   }
 
+  const hideBottomDock = activeTab === 'comics' && isReadingComic;
+
   return (
-    <div className="min-h-dvh flex flex-col bg-[#111214] text-[#f2f3f5]">
-      {/* 3-Zone Top Bar */}
-      <header className="sticky top-0 z-30 h-16 bg-[#14151a]/95 backdrop-blur-md border-b border-white/[0.08] shrink-0">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-full flex items-center justify-between gap-4">
-          <button
-            type="button"
-            onClick={() => setActiveTab('comics')}
-            className="focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 rounded-lg cursor-pointer"
-          >
-            <JstLogo size="sm" />
-          </button>
-
-          <nav className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
-            {[
-              { id: 'comics', label: 'Komik', icon: BookOpen },
-              { id: 'profile', label: 'Profil & Bingkai', icon: UserIcon },
-              { id: 'store', label: 'Toko QRIS', icon: QrCode },
-              ...(isOwner
-                ? [{ id: 'owner', label: 'Panel Owner', icon: ShieldCheck }]
-                : []),
-            ].map((item) => {
-              const Icon = item.icon;
-              const active = activeTab === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setActiveTab(item.id as NavTab)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                    active
-                      ? 'bg-rose-600 text-white shadow-sm'
-                      : 'text-zinc-300 hover:text-white hover:bg-white/[0.06]'
-                  }`}
-                >
-                  <Icon className="w-3.5 h-3.5" />
-                  <span>{item.label}</span>
-                </button>
-              );
-            })}
-          </nav>
-
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => setActiveTab('profile')}
-              className="hidden sm:inline-flex items-center gap-2 pr-3 pl-1.5 py-1 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] transition-colors cursor-pointer"
-              title="Buka Profil & Bingkai"
-            >
-              <LuxuryAvatarFrame
-                avatarUrl={myProfile.avatarUrl}
-                username={myProfile.username}
-                frameId={myProfile.equippedFrame}
-                size="sm"
-                isDaoSovereign={myProfile.isDaoSovereign}
-              />
-              <div className="text-left min-w-0 max-w-[110px]">
-                <p className="text-xs font-bold text-white truncate leading-tight">
-                  {myProfile.username}
-                </p>
-                <p className="text-[10px] font-mono text-emerald-400 leading-tight">
-                  Lv.{calculateCultivationProgress(myProfile.exp, myProfile.isDaoSovereign).level}
-                </p>
-              </div>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => void signOutUser()}
-              title="Keluar Akun"
-              className="min-h-[38px] min-w-[38px] inline-flex items-center justify-center rounded-xl border border-white/10 text-zinc-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
-            >
-              <LogOut className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-      </header>
-
+    <div
+      className={`${
+        activeTab === 'comics' ? 'h-dvh overflow-hidden' : 'min-h-dvh'
+      } flex flex-col bg-[#111214] text-[#f2f3f5]`}
+    >
       {/* Main Content Area */}
-      <main className="flex-1 min-h-0 flex flex-col">
+      <main
+        className={`flex-1 min-h-0 flex flex-col ${
+          activeTab !== 'comics' && !hideBottomDock ? 'pb-20' : ''
+        }`}
+      >
         {activeTab === 'comics' && (
-          <div className="flex-1 min-h-0 flex flex-col h-[calc(100dvh-4rem)]">
+          <div className="flex-1 min-h-0 flex flex-col">
             <ComicReaderPanel
               profile={myProfile}
               isMuted={isMyMuted}
@@ -400,6 +385,10 @@ function MainApp() {
               onOpenStore={() => setActiveTab('store')}
               onOpenOwnerPanel={isOwner ? () => setActiveTab('owner') : undefined}
               onSignOut={() => void signOutUser()}
+              onReadingViewChange={setIsReadingComic}
+              onRegisterBackHandler={(fn) => {
+                comicBackHandlerRef.current = fn;
+              }}
               skipSplash={true}
             />
           </div>
@@ -438,16 +427,87 @@ function MainApp() {
         )}
 
         {activeTab === 'owner' && isOwner && (
-          <OwnerPanel
-            user={user}
-            moderatorUids={moderatorUids}
-            bannedUids={bannedUids}
-            allBadges={allBadges}
-            userBadgesMap={userBadgesMap}
-            mutedUsersMap={mutedUsersMap}
-          />
+          <Suspense
+            fallback={
+              <div className="min-h-[50vh] flex items-center justify-center text-xs text-zinc-400">
+                Memuat Panel Owner...
+              </div>
+            }
+          >
+            <OwnerPanel
+              user={user}
+              moderatorUids={moderatorUids}
+              bannedUids={bannedUids}
+              allBadges={allBadges}
+              userBadgesMap={userBadgesMap}
+              mutedUsersMap={mutedUsersMap}
+            />
+          </Suspense>
         )}
       </main>
+
+      {/* Bottom App Bar (moved from top-right; hidden while viewing/reading manga, manhwa, manhua) */}
+      {!hideBottomDock && (
+        <nav
+          aria-label="Navigasi Utama JST Readers"
+          className={`${
+            activeTab === 'comics' ? 'shrink-0' : 'fixed inset-x-0 bottom-0'
+          } z-30 bg-[#14151a]/95 backdrop-blur-md border-t border-white/[0.08] px-2 sm:px-4 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]`}
+        >
+          <div className="max-w-3xl mx-auto flex items-center justify-around sm:justify-center gap-1 sm:gap-2">
+            {[
+              { id: 'comics', label: 'Komik', icon: BookOpen },
+              { id: 'profile', label: 'Profil', icon: UserIcon },
+              { id: 'store', label: 'Toko QRIS', icon: QrCode },
+              ...(isOwner
+                ? [{ id: 'owner', label: 'Owner', icon: ShieldCheck }]
+                : []),
+            ].map((item) => {
+              const Icon = item.icon;
+              const active = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActiveTab(item.id as NavTab)}
+                  className={`flex-1 sm:flex-initial min-w-[60px] sm:min-w-[100px] min-h-[48px] px-2 sm:px-3.5 py-1.5 rounded-xl flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-rose-600 text-white shadow-sm'
+                      : 'text-zinc-300 hover:text-white hover:bg-white/[0.06]'
+                  }`}
+                >
+                  {item.id === 'profile' ? (
+                    <span className="w-5 h-5 inline-flex items-center justify-center shrink-0 overflow-visible">
+                      <span className="inline-flex scale-[0.48] origin-center">
+                        <LuxuryAvatarFrame
+                          avatarUrl={myProfile.avatarUrl}
+                          username={myProfile.username}
+                          frameId={myProfile.equippedFrame}
+                          size="xs"
+                          isDaoSovereign={myProfile.isDaoSovereign}
+                        />
+                      </span>
+                    </span>
+                  ) : (
+                    <Icon className="w-4 h-4 shrink-0" />
+                  )}
+                  <span className="leading-none">{item.label}</span>
+                </button>
+              );
+            })}
+
+            <button
+              type="button"
+              onClick={() => void signOutUser()}
+              title="Keluar Akun"
+              className="flex-1 sm:flex-initial min-w-[56px] sm:min-w-[90px] min-h-[48px] px-2 sm:px-3 py-1.5 rounded-xl flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-[11px] sm:text-xs font-semibold text-zinc-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
+            >
+              <LogOut className="w-4 h-4 shrink-0" />
+              <span className="leading-none">Keluar</span>
+            </button>
+          </div>
+        </nav>
+      )}
     </div>
   );
 }
