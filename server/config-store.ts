@@ -6,7 +6,10 @@ interface RuntimeBanState {
   bannedIps: string[];
 }
 
-const DATA_DIR = path.resolve(process.cwd(), 'server', 'data');
+const IS_VERCEL = Boolean(process.env.VERCEL || process.env.VERCEL_ENV);
+const DATA_DIR = IS_VERCEL
+  ? path.join('/tmp', 'jst-readers-data')
+  : path.resolve(process.cwd(), 'server', 'data');
 const STATE_FILE = path.join(DATA_DIR, 'runtime-state.json');
 
 const DEFAULT_STATE: RuntimeBanState = {

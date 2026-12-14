@@ -1,19 +1,39 @@
 import fs from 'fs';
 import path from 'path';
+import { fileURLToPath } from 'url';
 import type { NextFunction, Request, Response } from 'express';
 import { getApps, initializeApp } from 'firebase-admin/app';
 import { getAuth, type DecodedIdToken } from 'firebase-admin/auth';
 
 export const OWNER_EMAIL = 'zencrimson18@gmail.com';
 
-const configPath = path.resolve(process.cwd(), 'firebase-applet-config.json');
-const firebaseConfig = JSON.parse(fs.readFileSync(configPath, 'utf-8')) as {
-  projectId: string;
-};
+function resolveFirebaseProjectId(): string {
+  const envProjectId = process.env.FIREBASE_PROJECT_ID || process.env.GCLOUD_PROJECT;
+  if (envProjectId) return envProjectId;
+
+  const __dirname = path.dirname(fileURLToPath(import.meta.url));
+  const candidates = [
+    path.resolve(process.cwd(), 'firebase-applet-config.json'),
+    path.resolve(__dirname, '..', 'firebase-applet-config.json'),
+  ];
+  for (const configPath of candidates) {
+    try {
+      if (fs.existsSync(configPath)) {
+        const parsed = JSON.parse(fs.readFileSync(configPath, 'utf-8')) as {
+          projectId?: string;
+        };
+        if (parsed.projectId) return parsed.projectId;
+      }
+    } catch {
+      // try next path
+    }
+  }
+  return 'gen-lang-client-0554249294';
+}
 
 const adminApp = getApps().length
   ? getApps()[0]
-  : initializeApp({ projectId: firebaseConfig.projectId });
+  : initializeApp({ projectId: resolveFirebaseProjectId() });
 
 const adminAuth = getAuth(adminApp);
 
