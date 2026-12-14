@@ -30,9 +30,25 @@ jobs:
 
       - name: Initialize Capacitor Android project
         run: |
-          npm install --legacy-peer-deps @capacitor/core@^7.0.0 @capacitor/cli@^7.0.0 @capacitor/android@^7.0.0
+          npm install --legacy-peer-deps @capacitor/core@^7.0.0 @capacitor/cli@^7.0.0 @capacitor/android@^7.0.0 @capacitor/app@^7.0.0 @capacitor/browser@^7.0.0
           if [ ! -d "android" ]; then npx cap add android; fi
           npx cap sync android
+          node -e '
+            const fs = require("fs");
+            const p = "android/app/src/main/AndroidManifest.xml";
+            let xml = fs.readFileSync(p, "utf8");
+            if (!xml.includes("com.jstreaders.app")) {
+              const filter = `
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="com.jstreaders.app" android:host="auth" />
+            </intent-filter>`;
+              xml = xml.replace("</activity>", `${filter}\n        </activity>`);
+              fs.writeFileSync(p, xml, "utf8");
+            }
+          '
 
       - name: Build Debug APK
         working-directory: android

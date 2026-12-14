@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Capacitor } from '@capacitor/core';
 import type { User } from 'firebase/auth';
 import {
   AlertTriangle,
@@ -21,6 +22,7 @@ import { JstLogo } from './JstLogo';
 interface AuthGateProps {
   user: User | null;
   banReason: string | null;
+  externalError?: string | null;
   checkingSession: boolean;
   onUserVerified: () => void;
 }
@@ -54,6 +56,7 @@ function mapFirebaseAuthError(err: any): string {
 export const AuthGate: React.FC<AuthGateProps> = ({
   user,
   banReason,
+  externalError,
   checkingSession,
   onUserVerified,
 }) => {
@@ -207,6 +210,11 @@ export const AuthGate: React.FC<AuthGateProps> = ({
     setInfoMsg(null);
     try {
       await signInWithGoogle();
+      if (Capacitor.isNativePlatform()) {
+        setInfoMsg(
+          'Pilih akun Google di browser aman yang terbuka. Setelah selesai, aplikasi akan otomatis masuk.'
+        );
+      }
     } catch (err: any) {
       setError(mapFirebaseAuthError(err));
     } finally {
@@ -323,10 +331,10 @@ export const AuthGate: React.FC<AuthGateProps> = ({
             </button>
           </div>
 
-          {error && (
+          {(error || externalError) && (
             <div className="rounded-xl bg-rose-500/10 border border-rose-500/30 p-3 text-xs text-rose-400 flex items-start gap-2">
               <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
-              <span>{error}</span>
+              <span>{error || externalError}</span>
             </div>
           )}
 

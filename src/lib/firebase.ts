@@ -1,3 +1,6 @@
+import { Capacitor } from '@capacitor/core';
+import { App as CapacitorApp } from '@capacitor/app';
+import { Browser } from '@capacitor/browser';
 import { initializeApp } from 'firebase/app';
 import {
   GoogleAuthProvider,
@@ -5,6 +8,7 @@ import {
   getAuth,
   reload,
   sendEmailVerification,
+  signInWithCredential,
   signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
@@ -93,8 +97,97 @@ export async function testConnection(): Promise<boolean> {
   }
 }
 
-export async function signInWithGoogle() {
+export const NATIVE_DEEP_LINK_SCHEME = 'com.jstreaders.app';
+export const NATIVE_GOOGLE_BRIDGE_URL =
+  'https://jst-readers.vercel.app/?native_google_auth=1';
+
+export async function signInWithGooglePopupForBridge() {
   return signInWithPopup(auth, googleProvider);
+}
+
+export async function signInWithGoogle() {
+  if (Capacitor.isNativePlatform()) {
+    await Browser.open({
+      url: NATIVE_GOOGLE_BRIDGE_URL,
+      presentationStyle: 'fullscreen',
+    });
+    return null;
+  }
+  return signInWithPopup(auth, googleProvider);
+}
+
+export async function completeNativeGoogleAuthFromUrl(rawUrl: string): Promise<boolean> {
+  if (!rawUrl || !rawUrl.startsWith(`${NATIVE_DEEP_LINK_SCHEME}://auth`)) {
+    return false;
+  }
+
+  let paramSource = '';
+  const hashIdx = rawUrl.indexOf('#');
+  const queryIdx = rawUrl.indexOf('?');
+  if (hashIdx >= 0) {
+    paramSource = rawUrl.slice(hashIdx + 1);
+  } else if (queryIdx >= 0) {
+    paramSource = rawUrl.slice(queryIdx + 1);
+  }
+
+  const params = new URLSearchParams(paramSource);
+  const err = params.get('error');
+  if (err) {
+    await Browser.close().catch(() => {});
+    throw new Error(err);
+  }
+
+  const idToken = params.get('idToken') || '';
+  const accessToken = params.get('accessToken') || '';
+  if (!idToken && !accessToken) {
+    return false;
+  }
+
+  await Browser.close().catch(() => {});
+  const credential = GoogleAuthProvider.credential(idToken || null, accessToken || null);
+  await signInWithCredential(auth, credential);
+  return true;
+}
+
+export function initNativeAuthDeepLinkListener(
+  onError?: (message: string) => void
+): () => void {
+  if (!Capacitor.isNativePlatform()) {
+    return () => {};
+  }
+
+  let active = true;
+  let listenerHandle: { remove: () => Promise<void> } | null = null;
+
+  const handleUrl = async (url?: string | null) => {
+    if (!active || !url) return;
+    try {
+      await completeNativeGoogleAuthFromUrl(url);
+    } catch (err: any) {
+      onError?.(err?.message || 'Gagal menyelesaikan login Google di APK.');
+    }
+  };
+
+  void CapacitorApp.getLaunchUrl()
+    .then((launch) => handleUrl(launch?.url))
+    .catch(() => {});
+
+  void CapacitorApp.addListener('appUrlOpen', ({ url }) => {
+    void handleUrl(url);
+  })
+    .then((handle) => {
+      if (active) {
+        listenerHandle = handle;
+      } else {
+        void handle.remove().catch(() => {});
+      }
+    })
+    .catch(() => {});
+
+  return () => {
+    active = false;
+    void listenerHandle?.remove().catch(() => {});
+  };
 }
 
 export async function signInWithEmail(email: string, password: string) {

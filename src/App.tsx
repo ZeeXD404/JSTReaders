@@ -8,9 +8,11 @@ import {
   ShieldCheck,
   User as UserIcon,
 } from 'lucide-react';
+import { Capacitor } from '@capacitor/core';
 import { AuthGate } from './components/AuthGate';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { JstLogo } from './components/JstLogo';
+import { NativeAuthBridge } from './components/NativeAuthBridge';
 import { OwnerPanel } from './components/OwnerPanel';
 import { SplashScreen } from './components/SplashScreen';
 import { ComicReaderPanel } from './components/community/ComicReaderPanel';
@@ -19,6 +21,7 @@ import LuxuryAvatarFrame from './components/community/LuxuryAvatarFrame';
 import ProfileEditorPanel from './components/community/ProfileEditorPanel';
 import {
   auth,
+  initNativeAuthDeepLinkListener,
   isOwnerUser,
   signOutUser,
   testConnection,
@@ -56,6 +59,7 @@ function MainApp() {
   const [checkingSession, setCheckingSession] = useState(false);
   const [sessionAllowed, setSessionAllowed] = useState(false);
   const [banReason, setBanReason] = useState<string | null>(null);
+  const [nativeAuthError, setNativeAuthError] = useState<string | null>(null);
   const [sessionReloadNonce, setSessionReloadNonce] = useState(0);
 
   // Community & Reader Firestore States
@@ -96,6 +100,10 @@ function MainApp() {
   // Ensure dark theme on root document for OwnCord / JSTReaders surface
   useEffect(() => {
     document.documentElement.classList.add('dark');
+    return initNativeAuthDeepLinkListener((msg) => {
+      console.error('Native Google auth deep-link error:', msg);
+      setNativeAuthError(msg);
+    });
   }, []);
 
   // Boot check & Firebase Auth listener
@@ -160,8 +168,11 @@ function MainApp() {
         if (!mounted) return;
 
         const ownerSession = isOwnerUser(nextUser);
+        const visitUrl = Capacitor.isNativePlatform()
+          ? 'https://jst-readers.vercel.app/api/session/visit'
+          : '/api/session/visit';
         const [visitResRaw, emailBan] = await Promise.all([
-          fetch('/api/session/visit', {
+          fetch(visitUrl, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
@@ -285,6 +296,7 @@ function MainApp() {
       <AuthGate
         user={user}
         banReason={banReason}
+        externalError={nativeAuthError}
         checkingSession={checkingSession}
         onUserVerified={() => setSessionReloadNonce((n) => n + 1)}
       />
@@ -441,9 +453,13 @@ function MainApp() {
 }
 
 export function App() {
+  const isNativeAuthBridge =
+    typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.search).get('native_google_auth') === '1';
+
   return (
     <ErrorBoundary>
-      <MainApp />
+      {isNativeAuthBridge ? <NativeAuthBridge /> : <MainApp />}
     </ErrorBoundary>
   );
 }
