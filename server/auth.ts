@@ -7,14 +7,32 @@ import { getAuth, type DecodedIdToken } from 'firebase-admin/auth';
 
 export const OWNER_EMAIL = 'zencrimson18@gmail.com';
 
+function resolveModuleDir(): string | null {
+  try {
+    if (typeof import.meta !== 'undefined' && typeof import.meta.url === 'string' && import.meta.url) {
+      return path.dirname(fileURLToPath(import.meta.url));
+    }
+  } catch {
+    // import.meta.url is unavailable in CommonJS serverless bundles (e.g. Vercel @vercel/node)
+  }
+  try {
+    if (typeof __dirname === 'string' && __dirname) {
+      return __dirname;
+    }
+  } catch {
+    // ignore in ESM
+  }
+  return null;
+}
+
 function resolveFirebaseProjectId(): string {
   const envProjectId = process.env.FIREBASE_PROJECT_ID || process.env.GCLOUD_PROJECT;
   if (envProjectId) return envProjectId;
 
-  const __dirname = path.dirname(fileURLToPath(import.meta.url));
+  const moduleDir = resolveModuleDir();
   const candidates = [
     path.resolve(process.cwd(), 'firebase-applet-config.json'),
-    path.resolve(__dirname, '..', 'firebase-applet-config.json'),
+    ...(moduleDir ? [path.resolve(moduleDir, '..', 'firebase-applet-config.json')] : []),
   ];
   for (const configPath of candidates) {
     try {
@@ -31,11 +49,12 @@ function resolveFirebaseProjectId(): string {
   return 'gen-lang-client-0554249294';
 }
 
-const adminApp = getApps().length
-  ? getApps()[0]
-  : initializeApp({ projectId: resolveFirebaseProjectId() });
-
-const adminAuth = getAuth(adminApp);
+function getAdminAuthInstance() {
+  const adminApp = getApps().length
+    ? getApps()[0]
+    : initializeApp({ projectId: resolveFirebaseProjectId() });
+  return getAuth(adminApp);
+}
 
 export interface AuthedRequest extends Request {
   user?: DecodedIdToken;
@@ -63,7 +82,7 @@ export async function verifyBearerToken(
   if (!token) return null;
   try {
     // Starter-Tier safe: verifyIdToken without checkRevoked requires zero IAM permissions
-    return await adminAuth.verifyIdToken(token);
+    return await getAdminAuthInstance().verifyIdToken(token);
   } catch {
     return null;
   }

@@ -123,5 +123,19 @@ export function createApiApp(): Express {
     res.status(404).json({ error: 'API endpoint not found' });
   });
 
+  app.use(
+    (
+      err: unknown,
+      _req: express.Request,
+      res: express.Response,
+      _next: express.NextFunction
+    ) => {
+      console.error('Unhandled API error:', err);
+      if (!res.headersSent) {
+        res.status(500).json({ error: 'Terjadi kesalahan pada server JST Readers.' });
+      }
+    }
+  );
+
   return app;
 }

@@ -111,11 +111,14 @@ function createApiRateLimiter(bucketName: string, maxRequests: number, windowMs:
 const standardApiLimiter = createApiRateLimiter('comic_std', 90, 60_000);
 const imageProxyLimiter = createApiRateLimiter('comic_img', 280, 60_000);
 
+const IS_VERCEL_RUNTIME = Boolean(process.env.VERCEL || process.env.VERCEL_ENV);
+
 async function fetchPublicHtmlStrict(
   url: string,
   timeoutMs = 9500,
   customReferer?: string
 ): Promise<{ html: string; finalUrl: string } | null> {
+  const effectiveTimeout = IS_VERCEL_RUNTIME ? Math.min(timeoutMs, 5800) : timeoutMs;
   let currentUrl = url;
   for (let hop = 0; hop < 3; hop += 1) {
     if (!isSafePublicHttpUrl(currentUrl)) return null;
@@ -130,7 +133,7 @@ async function fetchPublicHtmlStrict(
 
     try {
       const resp = await axios.get<string>(currentUrl, {
-        timeout: timeoutMs,
+        timeout: effectiveTimeout,
         family: 4,
         maxRedirects: 0,
         maxContentLength: 4 * 1024 * 1024,
@@ -161,6 +164,7 @@ async function fetchPublicHtmlStrict(
 }
 
 async function fetchPublicJsonStrict(url: string, timeoutMs = 8500): Promise<any | null> {
+  const effectiveTimeout = IS_VERCEL_RUNTIME ? Math.min(timeoutMs, 5800) : timeoutMs;
   let currentUrl = url;
   for (let hop = 0; hop < 3; hop += 1) {
     if (!isSafePublicHttpUrl(currentUrl)) return null;
@@ -175,7 +179,7 @@ async function fetchPublicJsonStrict(url: string, timeoutMs = 8500): Promise<any
 
     try {
       const resp = await axios.get(currentUrl, {
-        timeout: timeoutMs,
+        timeout: effectiveTimeout,
         family: 4,
         maxRedirects: 0,
         maxContentLength: 2 * 1024 * 1024,
